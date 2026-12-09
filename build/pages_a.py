@@ -1,0 +1,335 @@
+from partials import *
+
+PAGES = {}
+
+# ---------------------------------------------------------------- HOME (Figma-exact)
+def fcard(img, alt, play='e552b', vid='TODO'):
+    return f'<figure class="fcard"><img class="ph" src="assets/fig/{img}.webp" alt="{alt}" loading="lazy" draggable="false"><button class="fplay" data-video="{vid}" aria-label="Play video: {alt}"><img src="assets/fig/{play}.svg" alt=""></button></figure>'
+
+def home():
+    tiles = ''.join(f'<a class="h-tile" href="{h}"><img src="assets/fig/{i}.webp" alt=""><span class="h-tile__name">{t}</span><span class="h-tile__btn">KNOW MORE</span></a>' for h,i,t in [
+        ('acting-course.html','tile-acting','ACTING'),('modelling-course.html','tile-modeling','MODELING'),
+        ('film-making-direction-course.html#direction','tile-direction','DIRECTION'),('film-making-direction-course.html','tile-filmmaking','FILM MAKING')])
+    mq = ['mq-icw','mq-bigbang','mq-fdci','mq-hombale','mq-blenders','mq-orion','mq-lakme']
+    mqalt = ['India Couture Week','Big Bang 2019','FDCI','Hombale Films','Blenders Pride Fashion Tour','Orion Model Hunt 2026',"Lakm\u00e9 Fashion Week"]
+    seq = ['mq-lakme'] + mq*3
+    mq_html = ''.join(f'<img src="assets/fig/{m}.webp" alt="{mqalt[mq.index(m)] if k in range(1,8) else ""}"{"" if k in range(1,8) else " aria-hidden=\"true\""} loading="lazy">' for k,m in enumerate(seq))
+    cls_caps = ['On set: clapboard','Camera handling','Runway walk','Scene direction','Ramp rehearsal']
+    classroom = ''.join(fcard(f'cr-{n}', cls_caps[n-1]) for n in [1,2,3,4,5,2,3])
+    prod = ''.join(fcard(f'pr-{n}', c, vid=v) for n,c,v in [(0,'Panache Summer Runway 2022','tweUdn1CY34'),(1,'IFM production','4sEHGAPXHzI'),(2,'Panache runway','3UYTVfc6vTk'),(0,'Panache Summer Runway 2022','tweUdn1CY34'),(1,'IFM production','4sEHGAPXHzI')])
+    testi = ''.join(fcard(f'ts-{n}','Student story',play='3634c') for n in [0,1,2,3,4,5,1,2])
+    feats = [('16937','Learn From<br>Industry Professionals','Gain practical skills and industry insights from experienced mentors who bring real-world expertise to every session.'),
+             ('20889','Real Production<br>Experience','Get hands-on experience working on short films, in-house productions, and creative filmmaking projects.'),
+             ('30e8b','Auditions &amp; Industry<br>Exposure','Explore opportunities in films, television, advertisements, and fashion while building valuable industry connections.'),
+             ('85f70','Build Your Professional Portfolio','Create an impressive portfolio through practical assignments, photoshoots, and projects that showcase your talent.')]
+    feat_html = ''.join(f'<div class="h-feat f{i}"><img src="assets/fig/{ic}.svg" alt=""><h3>{t}</h3><p>{d}</p></div>' for i,(ic,t,d) in enumerate(feats,1))
+    stars = [('s1','star-chinmayee','Chinmayee','IFM alumna · Model &amp; actor'),
+             ('s2','star-ajay','Ajay','IFM alumnus · Model &amp; actor'),
+             ('s3','star-divya','Divya Suresh','IFM alumna · Actor'),
+             ('s4','star-ramiz','Ramiz','IFM alumnus · Model')]
+    star_html = ''.join(f'<article class="h-star {k}"><div class="h-star__img"><img src="assets/fig/{im}.webp" alt="{n}" loading="lazy"></div><h3>{n}</h3><p>{d}</p><a class="h-ig" href="{IG_MAIN}" target="_blank" rel="noopener" aria-label="{n} on Instagram"><img src="assets/fig/ig.png" alt=""></a></article>' for k,im,n,d in stars)
+    mentors = [('m1','mentor-jn-ravi','JN Ravi','Founder'),('m2','mentor-madhusudhan','Madhusudhan KJ','Film student\u2019s specialist and film education expert'),('m3','mentor-ananth-raju','R Ananth Raju','Film Direction'),('m4','mentor-siri-ramesh','Siri Ramesh','Modelling')]
+    mentor_html = ''.join(f'<article class="h-mentor {k}"><div class="h-mentor__img"><img src="assets/fig/{im}.webp" alt="{n}" loading="lazy"></div><h3>{n}</h3><p>{r}</p></article>' for k,im,n,r in mentors)
+    gal = [('ga wide','g-award','IFM award night'),('gb tall','g-lineup','Modelling batch line-up'),('gc','g-redgown','Portfolio shoot'),('gd','g-ipl','IFM models at a brand event'),('ge','g-panache','Panache runway'),('gf','g-black','Portfolio shoot'),('gg wide','g-runway','Panache grand finale')]
+    gal_html = ''.join(f'<a class="{c}" href="assets/fig/{i}.webp" data-lightbox="home"><img src="assets/fig/{i}.webp" alt="{a}" loading="lazy"></a>' for c,i,a in gal)
+    media = ''.join(f'<img class="{c}" src="assets/fig/{i}.png" alt="{a}" loading="lazy">' for c,i,a in [('mt','m-tnit','TNIT Awards'),('ma','m-acfa','ACFA Awards'),('mb','m-blr','BLR Model Hunt 2026'),('mo','m-toi','The Times of India')])
+    opts = ''.join(f'<option value="{v}">{l}</option>' for v,l in COURSES)
+    body = f'''<main id="main" class="fx">
+<section class="h-hero" aria-label="Introduction">
+ <img class="h-hero__bg" src="assets/fig/hero.webp" alt="" fetchpriority="high">
+ <h1 class="h-hero__title"><span class="h-script">Build Your Career in</span> <span class="h-line h-line--1">Acting,</span> <span class="h-line h-line--2">Modeling</span><span class="h-amp" aria-hidden="true">&amp;</span><span class="sr-only"> and </span> <span class="h-line h-line--3">Film Making</span></h1>
+ <p class="h-hero__lead">Your premier destination for developing your acting, modelling and film direction skills. Getting started on your journey towards success in the entertainment industry is easy and can be done today!</p>
+ <a class="fbtn fbtn--white h-hero__cta" href="#enquire">Enquire now</a>
+</section>
+
+<section class="h-tiles" aria-label="Courses"><div class="h-tiles__row">{tiles}</div></section>
+
+<section class="h-intro" aria-label="About IFM">
+ <p class="h-intro__p">At IFM Film Institute, we believe every aspiring artist deserves an opportunity to discover, develop and showcase their talent. Through practical training, experienced mentorship and creative industry exposure, we help you build the skills and confidence to pursue your ambitions.</p>
+ <a class="h-intro__link" href="about.html">Discover IFM →</a>
+ <div class="h-mq" role="region" aria-label="Brands and platforms our talent has worked with"><div class="h-mq__track">{mq_html}</div></div>
+</section>
+
+<section class="h-class" aria-labelledby="h-class-t">
+ <h2 class="fh-sec h-class__h" id="h-class-t">From classrooms to<br>camera rolls</h2>
+ <p class="h-class__d">Experience the creative process through practical sessions, on-camera training, filmmaking exercises and collaborative productions.</p>
+ <div class="fcar" data-start="179"><div class="fcar__track" tabindex="0" aria-label="Classroom videos">{classroom}</div></div>
+ <div class="fbar" aria-hidden="true"><i></i></div>
+ <a class="fbtn fbtn--line h-class__btn" href="life-at-ifm.html">Explore Life @IFM</a>
+</section>
+
+<section class="h-prod" id="productions" aria-labelledby="h-prod-t">
+ <h2 class="fh-sec h-prod__h" id="h-prod-t">Stories created.<br>Talent discovered.</h2>
+ <div class="fcar" data-start="896"><div class="fcar__track" tabindex="0" aria-label="Productions">{prod}</div></div>
+ <div class="fbar" aria-hidden="true"><i></i></div>
+ <a class="fbtn fbtn--line h-prod__btn" href="life-at-ifm.html#productions">View all productions</a>
+</section>
+
+<section class="h-stats" aria-label="IFM in numbers">
+ <div class="h-stat t1"><b data-count="3000" data-suffix="+">3,000+</b><span>Models From IFM</span></div>
+ <div class="h-stat t2"><b data-count="500" data-suffix="+">500+</b><span>Brand Collaborations</span></div>
+ <div class="h-stat t3"><b data-count="300" data-suffix="+">300+</b><span>Lead Actors From IFM</span></div>
+</section>
+
+<section class="h-gold" aria-label="Opportunities, stars and mentors">
+ <h2 class="fh-big h-gold__h1">More than training.<br>A world of opportunities.</h2>
+ <div class="h-feats">{feat_html}</div>
+ <a class="fbtn fbtn--black h-gold__enq" href="#enquire">Enquire now</a>
+ <span class="h-gold__rule" aria-hidden="true"></span>
+ <h2 class="fh-display h-stars-h">Our Stars</h2>
+ <p class="h-stars-p">Meet the talented individuals who began their creative journey at IFM and discover where their passion has taken them.</p>
+ <div class="h-stars">{star_html}</div>
+ <h2 class="fh-big h-mentors-h">Meet your<br>mentors</h2>
+ <p class="h-mentors-p">Learn from those who know the industry</p>
+ <div class="h-mentors">{mentor_html}</div>
+</section>
+
+<section class="h-gal" aria-labelledby="h-gal-t">
+ <span class="ftag">Gallery</span>
+ <h2 class="fh-sec" id="h-gal-t">Moments that tell<br>our story.</h2>
+ <div class="h-gal__grid">{gal_html}</div>
+ <a class="fbtn fbtn--line fbtn--plain h-gal__btn" href="gallery.html">Explore Our Gallery</a>
+</section>
+
+<section class="h-testi" id="testimonials" aria-labelledby="h-testi-t">
+ <span class="ftag">Testimonial</span>
+ <h2 class="fh-sec" id="h-testi-t">Real experiences<br>real stories</h2>
+ <div class="fcar" data-start="496"><div class="fcar__track" tabindex="0" aria-label="Student video testimonials">{testi}</div></div>
+ <div class="fbar" aria-hidden="true"><i></i></div>
+ <a class="fbtn fbtn--line h-testi__btn" href="our-stars.html">View all</a>
+</section>
+
+<section class="h-media" aria-labelledby="h-media-t">
+ <h2 class="fh-sec" id="h-media-t">Media &amp; awards</h2>
+ <div class="h-media__row">{media}</div>
+</section>
+
+{fspot('home')}
+</main>'''
+    return head('Acting, Modelling & Film Making Institute in Bengaluru | IFM Film Institute','IFM Film Institute, Bengaluru (since 1995): acting, modelling, film making and direction courses with in-house productions, portfolio shoots, runway shows and audition support.','index.html','') + header('index.html') + body + footer()
+PAGES['index.html'] = home
+
+# ---------------------------------------------------------------- COURSES OVERVIEW
+COURSE_CARDS = [
+ ('acting','acting-course.html','course-acting.webp','Film Acting Course','Dialogue, expression, improvisation and on-camera performance — with a short film to act in or direct.','4 or 6 months','Acting'),
+ ('acting','acting-course.html#screen','../fig/ts-3.webp','Screen Acting Course','Camera-first acting for films, web series, TV and ads: framing, continuity, eye-lines and auditions.','4 or 6 months','Acting'),
+ ('film','film-making-direction-course.html','course-filmmaking.webp','Film Making Course','Script to screen: writing, cinematography, editing and sound — you make short films from pre- to post-production.','4 or 6 months','Film'),
+ ('film','film-making-direction-course.html#direction','course-direction.webp','Film Direction Course','Lead the set: shot design, working with actors, and directing IFM-produced short films with industry crews.','4 or 6 months','Film'),
+ ('modelling','modelling-course.html#female','course-modelling.webp','Female Modelling','Ramp walk, posing, grooming and pageant coaching, a portfolio shoot and a grand-finale runway.','4 or 6 months','Modelling'),
+ ('modelling','modelling-course.html#male','star-ajay.webp','Male Modelling','Runway, commercial and fashion modelling with grooming, fitness awareness, portfolio and casting prep.','4 or 6 months','Modelling'),
+ ('modelling kids','modelling-course.html#kids','gal-lineup.webp','Kids & Teen Modelling','Confidence-first training for ages 4+ and teens: walk, pose, expression, portfolio and a stage debut.','4 or 6 months','Modelling'),
+ ('film workshop','film-making-workshop.html','class-1.webp','Film Making Workshop','A short, hands-on intensive to make your first film. Ideal for beginners testing the waters.','Short format','Workshop'),
+]
+def course_cards():
+    return ''.join(f'''<article class="ccard rv" data-cat="{cat}"><a class="ccard__img" href="{h}"><img src="assets/img/{img}" alt="" loading="lazy"></a><div class="ccard__body"><div class="ccard__meta"><span class="tag">{tag}</span><span class="tag">{dur}</span><span class="tag">In person</span></div><h3 class="h3"><a href="{h}">{t}</a></h3><p>{d}</p><div class="ccard__foot"><a class="link-arrow" href="{h}">Course details</a><a class="btn btn--cta btn--sm" href="contact.html?course={'film-acting' if 'Film Acting' in t else 'screen-acting' if 'Screen' in t else 'film-making' if t=='Film Making Course' else 'film-direction' if 'Direction' in t else 'female-modelling' if 'Female' in t else 'male-modelling' if t=='Male Modelling' else 'kids-teen-modelling' if 'Kids' in t else 'workshop'}#enquire">Enquire</a></div></div></article>''' for cat,h,img,t,d,dur,tag in COURSE_CARDS)
+
+def courses():
+    fq = [('Do I need prior experience to join?','No. Our regular and weekend courses start from the fundamentals. Students with experience are placed in the same practical sessions and progress faster through scene, camera and production work.'),
+          ('What is the difference between the regular and weekend batch?','Both cover the same programme. The <strong>regular batch runs for 4 months</strong> with weekday classes; the <strong>weekend batch runs for 6 months</strong> for students and working professionals who can only attend on Saturdays and Sundays.'),
+          ('Are classes online or offline?','All courses are taught in person at our studio on Church Street, Brigade Road, Bengaluru.'),
+          ('What are the fees?','Fees depend on the course and batch you choose. Our counsellor shares the current fee structure, instalment options and next batch dates on a free counselling call — <a class="gold" href="contact.html#enquire">request one here</a>.'),
+          ('Will I get auditions or placements?','Yes. After your course, IFM supports students with auditions and placement opportunities for films, TV serials, ad shoots and runway shows.'),
+          ('Is there an age limit?','Kids modelling starts from age 4, with a separate teen track. Acting, film making and direction courses are open to adults of all ages.')]
+    quiz = '''<div class="quiz rv">
+ <p class="quiz__prog">Question 1 of 3</p>
+ <div class="quiz__q"><h3 class="h3">Where do you see yourself?</h3><div class="quiz__opts">
+  <button data-score="acting">In front of the camera, playing characters</button><button data-score="modelling">On the runway or in a brand campaign</button><button data-score="film">Behind the camera, telling the story</button><button data-score="kids">I'm a parent looking for my child</button></div></div>
+ <div class="quiz__q" hidden><h3 class="h3">Which part sounds most exciting?</h3><div class="quiz__opts">
+  <button data-score="acting">Learning a scene and performing it</button><button data-score="modelling">A portfolio shoot and a grand finale</button><button data-score="film">Writing, shooting and editing a short film</button><button data-score="kids">Building confidence on stage</button></div></div>
+ <div class="quiz__q" hidden><h3 class="h3">How much time can you give?</h3><div class="quiz__opts">
+  <button data-score="acting,modelling,film">Weekdays — I want the 4-month regular batch</button><button data-score="acting,modelling,film">Weekends only — 6-month batch</button><button data-score="film">Just a few days to try it out</button></div></div>
+ <div class="quiz__result" hidden>
+  <div data-result="acting" hidden><span class="tag">Your match</span><h3 class="h2 mt-s gold">Film Acting</h3><p class="mt-s muted">Scene work, camera acting and a short film released on YouTube.</p><div class="flex mt-m"><a class="btn btn--cta" href="contact.html?course=film-acting#enquire">Enquire about acting</a><a class="btn btn--ghost" href="acting-course.html">See the course</a></div></div>
+  <div data-result="modelling" hidden><span class="tag">Your match</span><h3 class="h2 mt-s gold">Modelling</h3><p class="mt-s muted">Ramp, posing, grooming, portfolio and a grand finale at a 5-star hotel.</p><div class="flex mt-m"><a class="btn btn--cta" href="contact.html?course=female-modelling#enquire">Enquire about modelling</a><a class="btn btn--ghost" href="modelling-course.html">See the course</a></div></div>
+  <div data-result="film" hidden><span class="tag">Your match</span><h3 class="h2 mt-s gold">Film Making &amp; Direction</h3><p class="mt-s muted">Short films from script to screen, with guest masterclasses.</p><div class="flex mt-m"><a class="btn btn--cta" href="contact.html?course=film-making#enquire">Enquire about film making</a><a class="btn btn--ghost" href="film-making-direction-course.html">See the course</a></div></div>
+  <div data-result="kids" hidden><span class="tag">Your match</span><h3 class="h2 mt-s gold">Kids &amp; Teen Modelling</h3><p class="mt-s muted">From age 4: walk, pose, expression and a first stage show.</p><div class="flex mt-m"><a class="btn btn--cta" href="contact.html?course=kids-teen-modelling#enquire">Enquire for my child</a><a class="btn btn--ghost" href="modelling-course.html#kids">See the course</a></div></div>
+  <button class="link-arrow mt-m" data-restart style="background:none;border:0;border-bottom:1px solid;color:#aaa;cursor:pointer">Start again</button>
+ </div>
+</div>'''
+    tbl = '''<div class="tbl-wrap rv"><table class="tbl"><thead><tr><th scope="col">Course</th><th scope="col">Best for</th><th scope="col">Duration</th><th scope="col">You'll make</th><th scope="col">After the course</th></tr></thead><tbody>
+<tr><th scope="row">Film / Screen Acting</th><td>Aspiring actors for film, TV, web &amp; ads</td><td>4 mo regular · 6 mo weekend</td><td>A short film (act or direct)</td><td>Auditions &amp; placements</td></tr>
+<tr><th scope="row">Film Making</th><td>Storytellers who want to shoot &amp; edit</td><td>4 mo regular · 6 mo weekend</td><td>Short films, pre- to post-production</td><td>Internships &amp; crew work</td></tr>
+<tr><th scope="row">Film Direction</th><td>Future directors</td><td>4 mo regular · 6 mo weekend</td><td>Direct an IFM-produced short</td><td>Portfolio + industry contacts</td></tr>
+<tr><th scope="row">Female / Male Modelling</th><td>Runway, commercial &amp; pageant</td><td>4 mo regular · 6 mo weekend</td><td>Portfolio + grand-finale runway</td><td>Casting &amp; show calls</td></tr>
+<tr><th scope="row">Kids &amp; Teen Modelling</th><td>Ages 4+ and teens</td><td>4 mo regular · 6 mo weekend</td><td>Portfolio + stage debut</td><td>Kids' shoots &amp; shows</td></tr>
+</tbody></table></div>'''
+    body = f'''<main id="main">
+{phero('Our<br>Courses','Six in-person programmes in acting, modelling and film making — each with regular (4-month) and weekend (6-month) batches, taught by working industry mentors.',['Courses'],'course-acting.webp','Admissions open',f'<a class="btn btn--cta" href="#finder">Find my course</a><a class="btn btn--ghost" href="#compare">Compare courses</a>')}
+<section class="sec">
+ <div class="wrap">
+  <div class="chips" data-filter-group="#course-grid" role="group" aria-label="Filter courses">
+   <button class="chip" data-filter="all" aria-pressed="true">All</button><button class="chip" data-filter="acting" aria-pressed="false">Acting</button><button class="chip" data-filter="modelling" aria-pressed="false">Modelling</button><button class="chip" data-filter="film" aria-pressed="false">Film making &amp; direction</button><button class="chip" data-filter="kids" aria-pressed="false">Kids &amp; teens</button>
+  </div>
+  <div class="grid g3" id="course-grid">{course_cards()}</div>
+ </div>
+</section>
+<section class="sec sec--ink" id="finder">
+ <div class="wrap split split--top">
+  <div><p class="eyebrow">Course finder</p><h2 class="h2 mt-s">Not sure where<br>to start?</h2><p class="lead mt-s">Answer three quick questions and we'll point you to the programme that fits — then talk it through on a free counselling call.</p></div>
+  {quiz}
+ </div>
+</section>
+<section class="sec" id="compare">
+ <div class="wrap"><div class="sec-head"><h2 class="h2">Compare<br>at a glance</h2><p>Every course is in person, mentor-led and ends with work you can show — a film, a portfolio or a runway.</p></div>{tbl}</div>
+</section>
+<section class="sec sec--gold">
+ <div class="wrap split">
+  <div><h2 class="h2">Regular or<br>weekend?</h2><p class="lead mt-s">Same programme, same mentors, same showcase. Pick the pace that fits your life.</p></div>
+  <div class="grid g2">
+   <div class="card"><span class="display" style="font-size:40px">4</span><h3 class="h3">Months · Regular batch</h3><p>Weekday classes for students and full-time aspirants who want to move fast.</p></div>
+   <div class="card"><span class="display" style="font-size:40px">6</span><h3 class="h3">Months · Weekend batch</h3><p>Saturday–Sunday classes for college students and working professionals.</p></div>
+  </div>
+ </div>
+</section>
+<section class="sec"><div class="wrap split split--top"><div><h2 class="h2">Frequently<br>asked</h2><p class="muted mt-s">Can't find your answer? <a class="gold" href="https://wa.me/{WA}">WhatsApp us</a>.</p></div>{faq(fq)}</div></section>
+{spotlight('courses')}
+</main>'''
+    return head('Acting, Modelling & Film Making Courses in Bengaluru | IFM','Compare IFM\'s acting, modelling, film making and direction courses: 4-month regular and 6-month weekend batches, in person in Bengaluru.','courses.html','film-institute-in-bangalore-ifm-film-institute/',extra_ld=faq_ld(fq)) + header('courses.html') + body + footer()
+PAGES['courses.html'] = courses
+
+# ---------------------------------------------------------------- ACTING
+def acting():
+    mods = [('Voice &amp; dialogue','<ul><li>Dialogue delivery and voice modulation</li><li>Diction, pace and pauses for screen</li></ul>'),
+            ('Face, body &amp; expression','<ul><li>Facial expressions and body language</li><li>Emotional range and recall</li><li>Movement and physical presence</li></ul>'),
+            ('Character &amp; improvisation','<ul><li>Character analysis and back-story</li><li>Improvisation and theatre games</li><li>Scene study and scene performances</li></ul>'),
+            ('Camera acting','<ul><li>Camera awareness and screen performance</li><li>Shot sizes, eye-lines and continuity</li><li>Camera-facing sessions and playback reviews</li></ul>'),
+            ('Audition craft','<ul><li>Audition preparation and mock auditions</li><li>Self-tapes and introductions</li><li>Handling casting directors and callbacks</li></ul>'),
+            ('Production &amp; showcase','<ul><li>Act in — or direct — a short film produced by IFM</li><li>Work with real crews on set</li><li>Films released on IFM\'s YouTube channel</li></ul>')]
+    fq = [('Which acting course should I choose — Film Acting or Screen Acting?','Film Acting builds the complete actor: voice, body, character and performance. Screen Acting focuses on acting for the camera — framing, continuity and auditions for films, web series, TV and ads. Our counsellor can help you choose.'),
+          ('How long is the acting course?','The regular batch is 4 months and the weekend batch is 6 months. Both are taught in person at our Brigade Road studio.'),
+          ('Will I act in a real film?','Yes. During the course students act in short films produced by IFM — or direct one — and these are released on YouTube.'),
+          ('Do you help with auditions after the course?','Yes. IFM offers auditions and placements for films, TV serials, ad shoots, runway shows and more after course completion.')]
+    journey = ''.join(f'<li><h4>{t}</h4><p>{d}</p></li>' for t,d in [('Enquire','Tell us your goals — call, WhatsApp or the form.'),('Counselling','A free call to pick the right course and batch.'),('Train','Voice, expression, character and camera work.'),('Shoot','Act in or direct an IFM short film.'),('Audition','Placement support for film, TV, ads and shows.')])
+    body = f'''<main id="main">
+{phero('Film &amp;<br>Screen Acting','Train the way working actors do — on the floor and in front of the camera — then act in a short film released on YouTube.',[('courses.html','Courses'),'Acting'],'course-acting.webp','Acting courses',f'<a class="btn btn--cta" href="#enquire-side">Enquire now</a><a class="btn btn--ghost" href="#curriculum">View curriculum</a>',
+ '<dl class="facts"><div><dt>Duration</dt><dd>4 mo · 6 mo</dd></div><div><dt>Batches</dt><dd>Regular · Weekend</dd></div><div><dt>Mode</dt><dd>In person</dd></div><div><dt>Showcase</dt><dd>Short film on YouTube</dd></div><div><dt>After</dt><dd>Auditions &amp; placements</dd></div></dl>')}
+<section class="sec">
+ <div class="wrap split split--top">
+  <div>
+   <p class="eyebrow">Overview</p>
+   <h2 class="h2 mt-s">Learn it.<br>Perform it.<br>Ship it.</h2>
+   <div class="prose mt-m muted"><p>IFM's acting courses are built around doing. Every week mixes workshops, live performances, practical assignments and camera-facing sessions, so by the end you have not just technique but footage.</p><p>Students act in short films produced by IFM — or step behind the camera to direct one — and the finished films are released on YouTube. After the course, our team supports you with auditions and placements across films, TV serials, ad shoots and runway shows.</p></div>
+   <h3 class="h3 mt-l" id="screen">Two ways in</h3>
+   <div class="grid g2 mt-s">
+    <div class="card"><h3 class="h3 gold">Film Acting</h3><p>The complete actor: voice, body, character, scene work and performance for cinema.</p></div>
+    <div class="card"><h3 class="h3 gold">Screen Acting</h3><p>Camera-first craft for films, web series, TV and ads — framing, continuity and auditions.</p></div>
+   </div>
+   <h2 class="h2 mt-l" id="curriculum">What you'll learn</h2>
+   <div class="mt-m">{faq(mods, numbered=True)}</div>
+   <h3 class="h3 mt-l">How you'll train</h3>
+   <ul class="ticks ticks--2 mt-s"><li>Workshops</li><li>Live performances</li><li>Practical assignments</li><li>Mock auditions</li><li>Scene performances</li><li>Camera-facing sessions</li></ul>
+  </div>
+  <aside class="panel panel--sticky" id="enquire-side">{enquiry_form('acting','film-acting','Get the brochure &amp; fees',compact=False,submit='Send me details')}</aside>
+ </div>
+</section>
+<section class="sec sec--ink"><div class="wrap"><div class="sec-head"><h2 class="h2">Your acting<br>journey</h2><p>From the first call to your first audition.</p></div><ol class="journey">{journey}</ol></div></section>
+<section class="sec">
+ <div class="wrap sec-head"><h2 class="h2">On set with<br>IFM students</h2><p>A short film made by IFM students — watch the kind of work you'll make.</p></div>
+ <div class="wrap"><div class="yt" data-id="4sEHGAPXHzI" data-title="IFM student short film"><button aria-label="Play video">{I['play']}</button></div></div>
+</section>
+<section class="sec sec--gold"><div class="wrap"><div class="sec-head"><h2 class="h2">Learn from<br>your mentors</h2><p>Industry professionals who teach from the set, not the textbook.</p></div>{mentors_grid()}</div></section>
+<section class="sec"><div class="wrap split split--top"><h2 class="h2">Acting<br>FAQs</h2>{faq(fq)}</div></section>
+{spotlight('acting-b')}
+</main>'''
+    return head('Film & Screen Acting Course in Bengaluru | IFM Film Institute','In-person film and screen acting courses in Bengaluru: 4-month regular or 6-month weekend batches, act in a short film, and get audition and placement support.','acting-course.html','acting-courses/',extra_ld=faq_ld(fq)) + header('acting-course.html') + body + footer()
+PAGES['acting-course.html'] = acting
+
+# ---------------------------------------------------------------- MODELLING
+def modelling():
+    topics = ['Runway &amp; ramp walk — head-ramp and mid-ramp turns','Stage presence and camera awareness','Fashion modelling','Commercial modelling — ads, catalogues, brand campaigns','Pageant modelling &amp; beauty pageant coaching','Posing, expressions and body language','Grooming — etiquette, styling, fitness awareness','Personality development','Portfolio development sessions','Casting preparation and auditions','Professional conduct on set','Live fashion events']
+    finale = [('01','Portfolio photoshoot included in the course'),('02','Grand finale at a 5-star luxury hotel'),('03','Professional make-up &amp; hairstyling for the show'),('04','Designer costumes for the show'),('05','Print &amp; electronic media coverage'),('06','Event stills and video footage'),('07','Dinner party for all models after the show'),('08','Crowning ceremony — crown or tiara, sash, suit brooch &amp; trophy')]
+    fin = ''.join(f'<div><b>{n}</b><p>{t}</p></div>' for n,t in finale)
+    def panel(pid, title, img, lead, bullets, course):
+        b = ''.join(f'<li>{x}</li>' for x in bullets)
+        return f'''<div role="tabpanel" id="p-{pid}" aria-labelledby="tab-{pid}" {'hidden' if pid!='female' else ''}><div class="split"><img class="ratio-45" src="assets/img/{img}" alt="{title}" loading="lazy"><div><h3 class="h2">{title}</h3><p class="lead mt-s">{lead}</p><ul class="ticks mt-m">{b}</ul><div class="flex mt-m"><a class="btn btn--cta" href="contact.html?course={course}#enquire">Enquire for {title.split(' ')[0].lower()}</a><span class="muted" style="font-size:13px">Regular 4 months · Weekend 6 months · In person</span></div></div></div></div>'''
+    tabs = f'''<div class="tabs"><div role="tablist" aria-label="Modelling programmes">
+<button role="tab" id="tab-female" aria-controls="p-female" aria-selected="true">Female</button>
+<button role="tab" id="tab-male" aria-controls="p-male" aria-selected="false" tabindex="-1">Male</button>
+<button role="tab" id="tab-kids" aria-controls="p-kids" aria-selected="false" tabindex="-1">Kids &amp; Teen</button></div>
+{panel('female','Female Modelling','gal-red-gown.webp','Runway, fashion, commercial and pageant training that ends on a real stage.',['Ramp walk, turns and stage presence','Pageant and beauty pageant coaching','Posing and expression for print and camera','Grooming, styling and etiquette','Portfolio shoot and grand-finale crowning'],'female-modelling')}
+{panel('male','Male Modelling','star-ajay.webp','Build the walk, the look and the on-set professionalism brands look for.',['Runway walk and turns','Commercial and fashion posing','Grooming, fitness awareness and styling','Portfolio shoot and casting preparation','Grand-finale runway with trophy and sash'],'male-modelling')}
+{panel('kids','Kids &amp; Teen Modelling','gal-lineup.webp','Confidence-first training for children above 4 years and a separate teen track.',['Walk, pose and expression through play','Stage confidence and personality development','Kid-friendly portfolio shoot','Grand-finale stage debut','Parents kept in the loop at every step'],'kids-teen-modelling')}
+</div>'''
+    fq = [('What age can my child start?','Kids modelling is for children above 4 years, with a separate teen track.'),
+          ('Is the portfolio shoot included?','Yes. A portfolio/photoshoot is included in every modelling course.'),
+          ('What happens at the grand finale?','The course ends with a grand-finale show at a 5-star luxury hotel with make-up, hair and designer costumes provided, media coverage, a dinner party, and a crowning ceremony with crown or tiara, sash, suit brooch and trophy.'),
+          ('How long are the modelling courses?','Regular batch: 4 months. Weekend batch: 6 months. Classes are in person in Bengaluru.'),
+          ('Do you help with casting?','Yes — IFM provides casting preparation and access to modelling auditions, shoots and live fashion events.'),
+          ('Do I need a specific height or body type?','No. IFM trains models of all backgrounds and body types; your counsellor will talk through which categories — runway, commercial or pageant — suit you best.')]
+    body = f'''<main id="main">
+{phero('Modelling<br>Courses','Female, male and kids &amp; teen modelling — runway, commercial and pageant training that ends with a portfolio and a grand-finale runway at a 5-star hotel.',[('courses.html','Courses'),'Modelling'],'gal-runway-finale.webp','Modelling',f'<a class="btn btn--cta" href="#enquire">Enquire now</a><a class="btn btn--ghost" href="#finale">See the grand finale</a>',
+ '<dl class="facts"><div><dt>Programmes</dt><dd>Female · Male · Kids &amp; Teen</dd></div><div><dt>Duration</dt><dd>4 mo · 6 mo</dd></div><div><dt>Kids from</dt><dd>Age 4+</dd></div><div><dt>Includes</dt><dd>Portfolio shoot</dd></div><div><dt>Ends with</dt><dd>5-star grand finale</dd></div></dl>')}
+<section class="sec" id="female"><span id="male"></span><span id="kids"></span><div class="wrap">{tabs}</div></section>
+<section class="sec sec--ink"><div class="wrap split split--top"><div><p class="eyebrow">Curriculum</p><h2 class="h2 mt-s">What the<br>training covers</h2><p class="muted mt-s">Taught through practice sessions, rehearsals and live events — not slides.</p></div><ul class="ticks ticks--2">{''.join(f'<li>{t}</li>' for t in topics)}</ul></div></section>
+<section class="sec sec--gold" id="finale">
+ <div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Included with every modelling course</p><h2 class="display mt-s" style="font-size:clamp(36px,5.5vw,76px)">The Grand<br>Finale</h2></div><p>Your course ends the way a career begins — on a real runway, with a crown.</p></div>
+  <div class="finale">{fin}</div>
+ </div>
+</section>
+<section class="sec"><div class="wrap"><div class="sec-head"><h2 class="h2">From our<br>runways</h2><p>Panache Summer Runway — IFM's own fashion week for students.</p></div><div class="grid g2"><div class="yt" data-id="tweUdn1CY34" data-title="IFM runway show"><button aria-label="Play video">{I['play']}</button></div><div class="yt" data-id="3UYTVfc6vTk" data-title="IFM runway show"><button aria-label="Play video">{I['play']}</button></div></div><p class="mt-m"><a class="link-arrow" href="runway-shows.html">All runway shows →</a></p></div></section>
+<section class="sec sec--ink"><div class="wrap split split--top"><h2 class="h2">Modelling<br>FAQs</h2>{faq(fq)}</div></section>
+{spotlight('model')}
+</main>'''
+    return head('Modelling Courses in Bengaluru — Female, Male, Kids & Teen | IFM','Modelling courses in Bengaluru for women, men, kids (4+) and teens: ramp walk, posing, grooming, pageant coaching, portfolio shoot and a grand finale at a 5-star hotel.','modelling-course.html','modelling/',extra_ld=faq_ld(fq)) + header('modelling-course.html') + body + footer()
+PAGES['modelling-course.html'] = modelling
+
+# ---------------------------------------------------------------- FILM MAKING & DIRECTION
+def filmmaking():
+    tracks = [('Foundation','For beginners','Scriptwriting, direction, cinematography and editing — the full pipeline, from the first idea to the final cut.'),
+              ('Advanced','For students with prior experience or education','Advanced direction, cinematography, sound design and post-production.'),
+              ('Specialised','Focused electives','Screenwriting, documentary film making and acting for film.')]
+    tr = ''.join(f'<article class="card rv"><span class="tag" style="align-self:flex-start">{s}</span><h3 class="h3 gold">{t}</h3><p>{d}</p></article>' for t,s,d in tracks)
+    beyond = [('film','Film screenings &amp; discussions','Watch and break down films — sometimes with the filmmakers themselves.'),('star','Talent hunts &amp; showcases','Present your work to peers, faculty and industry professionals.'),('mic','Masterclasses','Guest lectures and workshops by filmmakers, actors and technicians, including the business side of cinema.'),('mask','Drama club &amp; theatre','Theatre productions that sharpen your work with actors.')]
+    by = ''.join(f'<article class="rv"><span class="icon">{I[ic]}</span><h3 class="h3 mt-s">{t}</h3><p class="mt-s" style="font-size:14.5px">{d}</p></article>' for ic,t,d in beyond)
+    fq = [('What is the difference between the film making and film direction courses?','Film Making covers the whole craft — writing, camera, editing and sound. Film Direction focuses on leading the set: shot design, working with actors and directing IFM-produced short films.'),
+          ('Will I make a film during the course?','Yes. Students work on short film projects across pre-production, shooting and post-production, and direction students direct films produced by IFM.'),
+          ('Do you offer internships?','Yes — internships and placements are facilitated through IFM\'s industry ties.'),
+          ('How long is the course?','Regular batch: 4 months. Weekend batch: 6 months. In person.')]
+    body = f'''<main id="main">
+{phero('Film Making<br>&amp; Direction','Learn the craft of cinema by making it — write, shoot, direct and cut short films with industry professionals beside you.',[('courses.html','Courses'),'Film Making &amp; Direction'],'course-filmmaking.webp','Film school in Bengaluru',f'<a class="btn btn--cta" href="#enquire-side">Enquire now</a><a class="btn btn--ghost" href="#pipeline">How it works</a>',
+ '<dl class="facts"><div><dt>Tracks</dt><dd>Foundation · Advanced · Specialised</dd></div><div><dt>Duration</dt><dd>4 mo · 6 mo</dd></div><div><dt>Mode</dt><dd>In person</dd></div><div><dt>You make</dt><dd>Short films</dd></div><div><dt>After</dt><dd>Internships &amp; placements</dd></div></dl>')}
+<section class="sec"><div class="wrap split split--top">
+ <div>
+  <p class="eyebrow">Programmes</p><h2 class="h2 mt-s">Choose your<br>track</h2>
+  <div class="grid mt-m">{tr}</div>
+  <h2 class="h2 mt-l" id="direction">Film Direction</h2>
+  <div class="prose mt-s muted"><p>Students interested in direction get materials and resources, and IFM produces films for them to direct — so you work with industry professionals and leave with a directing credit in your portfolio.</p></div>
+  <ul class="ticks mt-m"><li>Shot design and visual storytelling</li><li>Working with actors and rehearsing scenes</li><li>Running a set with a real crew</li><li>Directing an IFM-produced short film</li></ul>
+ </div>
+ <aside class="panel panel--sticky" id="enquire-side">{enquiry_form('film','film-making','Get the brochure &amp; fees',submit='Send me details')}</aside>
+</div></section>
+<section class="sec sec--ink" id="pipeline"><div class="wrap"><div class="sec-head"><h2 class="h2">Script<br>to screen</h2><p>Every student goes through all three stages of a real production.</p></div>
+ <div class="pipe"><div><span class="stage">01 · Pre-production</span><h3 class="h3">Write &amp; plan</h3><p class="muted">Story, screenplay, shot lists, casting and scheduling.</p></div><div><span class="stage">02 · Production</span><h3 class="h3">Shoot</h3><p class="muted">Direction, cinematography, lighting and sound on set.</p></div><div><span class="stage">03 · Post-production</span><h3 class="h3">Cut &amp; finish</h3><p class="muted">Editing, sound design and the final release.</p></div></div>
+</div></section>
+<section class="sec"><div class="wrap"><h2 class="h2">Beyond<br>the classroom</h2><div class="grid g4 mt-l">{by}</div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="grid g2"><div class="yt" data-id="LLrY2bJmq_c" data-title="IFM production"><button aria-label="Play video">{I['play']}</button></div><div><h2 class="h2">Made at IFM</h2><p class="lead mt-s">Student films and in-house productions — released on the IFM Indian Film Makers YouTube channel.</p><a class="btn btn--ghost mt-m" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a></div></div></div></section>
+<section class="sec sec--gold"><div class="wrap"><div class="sec-head"><h2 class="h2">Your<br>mentors</h2><p>Directors and educators who work in the industry.</p></div>{mentors_grid()}</div></section>
+<section class="sec"><div class="wrap split split--top"><h2 class="h2">Film making<br>FAQs</h2>{faq(fq)}</div></section>
+{spotlight('film-b')}
+</main>'''
+    return head('Film Making & Direction Course in Bengaluru | IFM Film Institute','Film making and film direction courses in Bengaluru: foundation, advanced and specialised tracks, short film production, masterclasses, internships and placements.','film-making-direction-course.html','film-making-direction-courses/',extra_ld=faq_ld(fq)) + header('film-making-direction-course.html') + body + footer()
+PAGES['film-making-direction-course.html'] = filmmaking
+
+# ---------------------------------------------------------------- WORKSHOP
+def workshop():
+    days = [('Story','Find an idea and write a one-page script.'),('Plan','Shot list, roles and a mini schedule.'),('Shoot','Direct, act and operate camera as a crew.'),('Cut','Edit, add sound and screen the film together.')]
+    d = ''.join(f'<li><h4>{t}</h4><p>{x}</p></li>' for t,x in days)
+    body = f'''<main id="main">
+{phero('Film Making<br>Workshop','A short, hands-on intensive where you go from idea to finished short film — the fastest way to find out if film making is for you.',[('courses.html','Courses'),'Workshop'],'class-1.webp','Next batch: dates announced soon',f'<a class="btn btn--cta" href="#register">Register interest</a>')}
+<section class="sec"><div class="wrap split split--top">
+ <div>
+  <h2 class="h2">What you'll do</h2>
+  <ol class="journey mt-m" style="grid-template-columns:repeat(4,1fr)">{d}</ol>
+  <div class="grid g2 mt-l">
+   <div class="card"><h3 class="h3 gold">Who it's for</h3><p>Beginners, college students, content creators and anyone curious about making films.</p></div>
+   <div class="card"><h3 class="h3 gold">You'll leave with</h3><p>A short film made with your batch and a clear idea of which full course fits you next.</p></div>
+  </div>
+  <p class="note mt-m">Dates, duration and fee for the next workshop are announced on Instagram and WhatsApp first. Register interest and we'll message you as soon as they're out.</p>
+ </div>
+ <aside class="panel panel--sticky" id="register">{enquiry_form('workshop','workshop','Register interest',compact=True,submit='Notify me')}</aside>
+</div></section>
+{spotlight('ws-b')}
+</main>'''
+    return head('Film Making Workshop in Bengaluru | IFM Film Institute','A hands-on film making workshop in Bengaluru: write, plan, shoot and edit a short film with your batch. Register interest for the next dates.','film-making-workshop.html','acting-and-film-making-activities/') + header('film-making-workshop.html') + body + footer()
+PAGES['film-making-workshop.html'] = workshop
