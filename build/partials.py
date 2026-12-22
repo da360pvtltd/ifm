@@ -32,6 +32,7 @@ I = {
  'clap':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h18v10H3zM3 10l2-5 16-1 .5 3M8 5l2 5M13 4.6l2 5.4"/></svg>',
  'mask':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c5 2 11 2 16 0v6a8 8 0 0 1-16 0z"/><path d="M8 10h2M14 10h2M9 15c2 1.3 4 1.3 6 0"/></svg>',
  'hanger':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 7a2 2 0 1 1 2-2c0 1-2 1.5-2 3l9 7.5a1 1 0 0 1-.7 1.5H3.7a1 1 0 0 1-.7-1.5z"/></svg>',
+ 'chev':'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>',
 }
 
 COURSES = [
@@ -62,7 +63,7 @@ NAV = [
  ]),
  ('our-stars.html','Our Stars',None),
  ('about.html','About',[
-   ('about.html','About IFM','Since 1995'),
+   ('about.html','About IFM','30+ years · Since 1995'),
    ('clients.html','Brands & Media','Who we work with'),
    ('blog.html','Blog','Career guides'),
  ]),
@@ -94,8 +95,8 @@ def head(title, desc, page, canonical, og_img='assets/img/hero-stage.webp', extr
 <link rel="icon" href="assets/fig/logo-header.png">
 <script>document.documentElement.style.setProperty("--vw",document.documentElement.clientWidth+"px")</script>
 <link rel="preload" href="assets/fonts/brigends.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/fx.css">
+<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/fx.css?v=7">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"EducationalOrganization","name":"IFM Film Institute","alternateName":"IFM Indian Film Makers","foundingDate":"1995","url":"https://ifmfilminstitute.in/","telephone":"{TEL}","email":"{EMAIL}","address":{{"@type":"PostalAddress","streetAddress":"#35, next to Hotel Empire, Church Street, Brigade Road","addressLocality":"Bengaluru","postalCode":"560001","addressRegion":"Karnataka","addressCountry":"IN"}},"geo":{{"@type":"GeoCoordinates","latitude":12.9754,"longitude":77.6030}},"sameAs":["{IG_MAIN}","{IG_FILM}","{FB}","{YT}"]}}</script>
 {extra_ld}
 <script>window.IFM_CONFIG={{whatsapp:"{WA}",formEndpoint:"",newsletterEndpoint:""}};</script>
@@ -130,25 +131,34 @@ CURRENT = {'courses.html':'courses.html','acting-course.html':'courses.html','mo
 def header(page, solid=False):
     cur = CURRENT.get(page,'')
     items=[]
-    for href,label,sub,cls in FNAV:
+    for idx,(href,label,sub,cls) in enumerate(FNAV):
         ac = ' aria-current="page"' if href==cur else ''
         c = f' class="{cls}"' if cls else ''
-        dd = ('<div class="dd">' + ''.join(f'<a href="{h}">{l}<small>{d}</small></a>' for h,l,d in sub) + '</div>') if sub else ''
-        items.append(f'<li><a href="{href}"{c}{ac}>{label}</a>{dd}</li>')
+        if sub:
+            dd_id = f'nav-dd-{idx}'
+            dd = f'<button type="button" class="fnav__toggle" aria-expanded="false" aria-controls="{dd_id}" aria-label="{label} submenu">{I["chev"]}</button><div class="dd" id="{dd_id}"><div class="dd__in">' + ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==page else ""}>{l}<small>{d}</small></a>' for h,l,d in sub) + '</div></div>'
+            items.append(f'<li class="has-dd"><a href="{href}"{c}{ac}>{label}</a>{dd}</li>')
+        else:
+            items.append(f'<li><a href="{href}"{c}{ac}>{label}</a></li>')
     groups = [('Courses',[(h,l) for h,l,d in FNAV[1][2]]),
               ('Life @IFM',[('life-at-ifm.html','Classroom & Productions'),('runway-shows.html','Runway Shows'),('gallery.html','Gallery'),('our-stars.html','Our Stars')]),
               ('About IFM',[('about.html','About'),('clients.html','Brands & Media'),('blog.html','Blog'),('contact.html','Contact')])]
-    drawer = '<a href="index.html">Home</a>' + ''.join(f'<p class="group">{g}</p><div class="sub">' + ''.join(f'<a href="{h}">{l}</a>' for h,l in links) + '</div>' for g,links in groups)
+    home_cur = ' aria-current="page"' if page=='index.html' else ''
+    drawer = f'<a href="index.html"{home_cur}>Home</a>' + ''.join(f'<p class="group">{g}</p><div class="sub">' + ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==page else ""}>{l}</a>' for h,l in links) + '</div>' for g,links in groups)
     cls = 'hdr hdr--solid' if solid else 'hdr'
     return f'''<header class="{cls}">
  <div class="hdr__in">
   <a class="hdr__logo" href="index.html" aria-label="IFM Film Institute home"><img src="assets/fig/logo-header.png" alt="IFM Indian Film Makers" width="202" height="181"></a>
   <nav aria-label="Main"><ul class="fnav">{''.join(items)}</ul></nav>
   <a class="fbtn fbtn--cta hdr__enq" href="contact.html#enquire">Enquire now</a>
-  <button class="hburger burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><img src="assets/fig/45dd3.svg" alt=""></button>
+  <button type="button" class="hburger burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span class="hburger__bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
  </div>
 </header>
-<nav class="drawer" id="drawer" aria-label="Full menu">{drawer}<a class="fbtn fbtn--cta" href="contact.html#enquire">Enquire now</a></nav>
+<div class="drawer-backdrop" aria-hidden="true"></div>
+<nav class="drawer" id="drawer" aria-label="Full menu" aria-hidden="true">
+ <div class="drawer__head"><span class="drawer__label">Menu</span><button type="button" class="drawer__close" aria-label="Close menu">&times;</button></div>
+ {drawer}<a class="fbtn fbtn--cta" href="contact.html#enquire">Enquire now</a>
+</nav>
 '''
 
 def footer():
@@ -156,8 +166,8 @@ def footer():
     svc = [('modelling-course.html#female','Female Modeling'),('modelling-course.html#male','Male Modeling'),('modelling-course.html#kids','Kids & Teenage Modeling'),('acting-course.html','Film Acting Course'),('film-making-direction-course.html#direction','Film Direction Course'),('film-making-direction-course.html','Film Making Course')]
     li = lambda xs: ''.join(f'<li><a href="{h}">{l.replace("&","&amp;")}</a></li>' for h,l in xs)
     return f'''<footer class="ftr">
- <a class="ftr__logo" href="index.html" aria-label="IFM home"><img src="assets/fig/logo-footer.png" alt="IFM Indian Film Makers" width="391" height="350" loading="lazy"></a>
- <p class="ftr__about">Our team is committed to excellence throughout the entire process, combining precision.</p>
+ <a class="ftr__logo" href="index.html" aria-label="IFM home"><img src="assets/fig/logo-footer.png" alt="IFM Indian Film Makers" width="391" height="350"></a>
+ <p class="ftr__about">Building actors, models and filmmakers in Bengaluru for 30+ years — since 1995.</p>
  <span class="ftr__rule" aria-hidden="true"></span>
  <p class="ftr__follow">Follow On Socials</p>
  <ul class="ftr__social">
@@ -169,29 +179,35 @@ def footer():
   <div class="ftr__col ftr__col--quick"><h4>Quick Links</h4><ul>{li(ql)}</ul></div>
   <div class="ftr__col ftr__col--svc"><h4>Our Services</h4><ul>{li(svc)}</ul></div>
   <div class="ftr__col ftr__col--news"><h4>Our Newsletter</h4>
-   <form class="fnews" data-newsletter novalidate><label class="sr-only" for="nl-email">Email address</label><input id="nl-email" type="email" placeholder="Enter Email Address *" required><button type="submit" aria-label="Subscribe"><img src="assets/fig/5b282.svg" alt=""></button></form>
+   <form class="fnews" data-newsletter novalidate><label class="sr-only" for="nl-email">Email address</label><input id="nl-email" type="email" placeholder="Enter Email Address *" autocomplete="email" aria-describedby="nl-err" required><button type="submit" aria-label="Subscribe"><img src="assets/fig/5b282.svg" alt=""></button></form>
+   <p class="fnews-err err" id="nl-err" aria-live="polite"></p>
    <p class="fnews-note">*Subscribe to get the latest updates,<br>tips, and special offers.</p>
   </div>
  </div>
  <div class="ftr__bottom"><p class="ftr__copy">Copyright © <span data-year>2026</span> IFM. All rights reserved.</p><p class="ftr__legal"><a href="privacy-policy.html">Privacy Policy</a><i aria-hidden="true"></i><a href="terms.html">Terms &amp; Conditions</a></p></div>
 </footer>
+<nav class="social-float" aria-label="Quick contact">
+ <a href="tel:{TEL}" aria-label="Call IFM">{I['phone']}<span>Call</span></a>
+ <a href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="Chat with IFM on WhatsApp">{I['wa'].replace('<svg','<svg fill="currentColor"')}<span>WhatsApp</span></a>
+ <a href="{IG_MAIN}" target="_blank" rel="noopener" aria-label="Visit IFM on Instagram">{I['ig']}<span>Instagram</span></a>
+</nav>
 <nav class="mbar" aria-label="Quick actions">
  <a href="tel:{TEL}">{I['phone']} Call</a>
  <a href="https://wa.me/{WA}" target="_blank" rel="noopener">{I['wa'].replace('<svg','<svg fill="currentColor"')} WhatsApp</a>
- <a class="go" href="contact.html#enquire">Enquire now</a>
+ <a href="{IG_MAIN}" target="_blank" rel="noopener">{I['ig']} Instagram</a>
+ <a class="go" href="contact.html#enquire">Enquire</a>
 </nav>
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=7" defer></script>
 </body>
 </html>'''
 
-def phero(title_html, lead, crumbs, img='hero-stage.webp', eyebrow='', actions='', extra=''):
+def phero(title_html, lead, crumbs, img='hero-stage.webp', eyebrow='', actions='', extra='', pos='50% 22%'):
     cr = '<li><a href="index.html">Home</a></li>' + ''.join(f'<li>{c}</li>' if not isinstance(c,tuple) else f'<li><a href="{c[0]}">{c[1]}</a></li>' for c in crumbs)
-    eb = f'<p class="eyebrow mb-m">{eyebrow}</p>' if eyebrow else ''
+    src = img if img.startswith('assets/') else f'assets/img/{img}'
     return f'''<section class="phero">
- <div class="phero__bg"><img src="assets/img/{img}" alt="" fetchpriority="high"></div>
+ <div class="phero__bg"><img src="{src}" alt="" fetchpriority="high" style="object-position:{pos}"></div>
  <div class="wrap">
   <ol class="crumbs" aria-label="Breadcrumb" style="list-style:none;padding:0">{cr}</ol>
-  {eb}
   <h1 class="display h1">{title_html.replace('&amp;','<span class="amp">&amp;</span>')}</h1>
   <p class="lead">{lead}</p>
   {f'<div class="phero__actions">{actions}</div>' if actions else ''}
@@ -242,13 +258,15 @@ def ig_badge(href):
 def carousel(items_html, extra_cls=''):
     return f'''<div class="carousel {extra_cls}">
  <div class="carousel__track">{items_html}</div>
- <div class="carousel__ctrl"><span class="carousel__bar"><i></i></span><button class="cbtn" data-prev aria-label="Previous">{I['left']}</button><span class="carousel__count">1 / 1</span><button class="cbtn" data-next aria-label="Next">{I['right']}</button><span class="carousel__bar" style="visibility:hidden"></span></div>
+ <div class="carousel__ctrl"><span class="carousel__bar"><i></i></span><button type="button" class="cbtn" data-prev aria-label="Previous">{I['left']}</button><span class="carousel__count">1 / 1</span><button type="button" class="cbtn" data-next aria-label="Next">{I['right']}</button><span class="carousel__bar" style="visibility:hidden"></span></div>
 </div>'''
 
-def vcard(img, cap='', vid='TODO', wide=False, alt=''):
+def vcard(img, cap='', vid='TODO', wide=False, alt='', pos=''):
     w = ' vcard--wide' if wide else ''
     c = f'<span class="vcard__cap">{cap}</span>' if cap else ''
-    return f'<figure class="vcard{w}" style="margin:0"><img src="assets/img/{img}" alt="{alt or cap}" loading="lazy"><button class="vcard__play" data-video="{vid}" aria-label="Play video{": "+cap if cap else ""}"><span>{I["play"]}</span></button>{c}</figure>'
+    st = f' style="object-position:{pos}"' if pos else ''
+    src = img if img.startswith('assets/') else f'assets/img/{img}'
+    return f'<figure class="vcard{w}" style="margin:0"><img src="{src}" alt="{alt or cap}" loading="lazy"{st}><button type="button" class="vcard__play" data-video="{vid}" aria-label="Play video{": "+cap if cap else ""}"><span>{I["play"]}</span></button>{c}</figure>'
 
 def faq(items, numbered=False):
     out = []
@@ -284,22 +302,22 @@ def _old_spotlight(fid='spot'):
 </section>'''
 
 MENTORS = [
- ('mentor-jn-ravi','JN Ravi','Founder'),
- ('mentor-madhusudhan','Madhusudhan KJ','Film education specialist'),
- ('mentor-ananth-raju','R Ananth Raju','Film Direction'),
- ('mentor-siri-ramesh','Siri Ramesh','Modelling'),
+ ('mentor-jn-ravi','JN Ravi','Founder','50% 15%'),
+ ('mentor-madhusudhan','Madhusudhan KJ','Film education specialist','50% 15%'),
+ ('mentor-ananth-raju','R Ananth Raju','Film Direction','50% 10%'),
+ ('mentor-siri-ramesh','Siri Ramesh','Modelling','50% 15%'),
 ]
 def mentors_grid():
-    return '<div class="grid g4">' + ''.join(f'<article class="mentor rv"><div class="mentor__img"><img src="assets/img/{img}.webp" alt="{n}, {r}" loading="lazy"></div><h3>{n}</h3><p>{r}</p></article>' for img,n,r in MENTORS) + '</div>'
+    return '<div class="grid g4">' + ''.join(f'<article class="mentor rv"><div class="mentor__img"><img src="assets/fig/{img}.webp" alt="{n}, {r}" loading="lazy" style="object-position:{pos}"></div><h3>{n}</h3><p>{r}</p></article>' for img,n,r,pos in MENTORS) + '</div>'
 
 STARS = [
- ('star-chinmayee','Chinmayee','IFM alumna · Model & actor'),
- ('star-ajay','Ajay','IFM alumnus · Model & actor'),
- ('star-divya','Divya Suresh','IFM alumna · Actor'),
- ('star-ramiz','Ramiz','IFM alumnus · Model'),
+ ('star-chinmayee','Chinmayee','IFM alumna · Model & actor','50% 14%'),
+ ('star-ajay','Ajay','IFM alumnus · Model & actor','50% 12%'),
+ ('star-divya','Divya Suresh','IFM alumna · Actor','58% 12%'),
+ ('star-ramiz','Ramiz','IFM alumnus · Model','50% 14%'),
 ]
 def stars_block(gold=True):
-    return '<div class="stars">' + ''.join(f'<article class="star rv"><div class="star__img"><img src="assets/img/{img}.webp" alt="{n}" loading="lazy"></div><div class="star__row"><h3>{n}</h3>{ig_badge(IG_MAIN)}</div><p>{d}</p></article>' for img,n,d in STARS) + '</div>'
+    return '<div class="stars">' + ''.join(f'<article class="star rv"><div class="star__img"><img src="assets/fig/{img}.webp" alt="{n}" loading="lazy" style="object-position:{pos}"></div><div class="star__row"><h3>{n}</h3>{ig_badge(IG_MAIN)}</div><p>{d}</p></article>' for img,n,d,pos in STARS) + '</div>'
 
 def fspot(fid='spot'):
     return f'''<section class="h-spot" id="enquire" aria-labelledby="spot-{fid}">
@@ -311,7 +329,7 @@ def fspot(fid='spot'):
    <div class="fi field"><label class="sr-only" for="{fid}-name">Full name</label><input id="{fid}-name" name="name" type="text" placeholder="Full Name*" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
    <div class="fi field"><label class="sr-only" for="{fid}-phone">Phone number</label><input id="{fid}-phone" name="phone" type="tel" placeholder="Phone Number*" autocomplete="tel" required><span class="err" aria-live="polite"></span></div>
    <div class="fi field"><label class="sr-only" for="{fid}-email">Email ID</label><input id="{fid}-email" name="email" type="email" placeholder="Email ID*" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
-   <div class="fi field"><label class="sr-only" for="{fid}-course">Course</label><select id="{fid}-course" name="course" required><option value="" selected disabled hidden>Course</option>{''.join(f'<option value="{v}">{l}</option>' for v,l in COURSES)}</select><img class="chev" src="assets/fig/b92bf.svg" alt=""><span class="err" aria-live="polite"></span></div>
+   <div class="fi field"><label class="sr-only" for="{fid}-course">Course</label><div class="fi__sel"><select id="{fid}-course" name="course" required><option value="" selected disabled>Course*</option>{''.join(f'<option value="{v}">{l}</option>' for v,l in COURSES)}</select><img class="chev" src="assets/fig/b92bf.svg" alt="" aria-hidden="true"></div><span class="err" aria-live="polite"></span></div>
   </div>
   <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
   <button class="fbtn fbtn--cta h-form__submit" type="submit">Submit</button>
