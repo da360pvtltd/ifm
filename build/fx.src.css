@@ -250,7 +250,8 @@ body{font-family:var(--f-body);font-weight:300;background:#000}
 .h-gold .fh-big{position:absolute;left:[[153]]}
 .h-gold__h1{top:[[140]]}
 .h-feat{position:absolute;top:[[373]];width:[[382]]}
-.h-feat img{display:block;width:[[60]];height:[[60]]}
+.h-feat__icon{display:grid;place-items:center;width:[[60]];height:[[60]];background:rgba(255,255,255,.24)}
+.h-feat__icon svg{width:[[34]];height:[[34]];color:#000}
 .h-feat h3{margin-top:[[23]];font-family:var(--f-body);font-weight:600;font-size:[[24]];line-height:[[26]];color:#000;opacity:.8}
 .h-feat h3{opacity:1}
 .h-feat p{margin-top:[[16]];font-family:var(--f-body);font-weight:500;font-size:[[17]];line-height:[[21]];color:#000}
@@ -540,7 +541,8 @@ body{font-family:var(--f-body)}
 
   .h-gold{padding:64px 20px 72px}
   .h-feats{display:grid;grid-template-columns:1fr 1fr;gap:32px 22px;margin-top:40px}
-  .h-feat img{width:48px;height:48px}
+  .h-feat__icon{width:48px;height:48px}
+  .h-feat__icon svg{width:28px;height:28px}
   .h-feat h3{margin-top:14px;font-size:18px;line-height:1.2}
   .h-feat p{margin-top:8px;font-size:14px;line-height:1.45}
   .h-gold__enq{display:inline-flex;margin-top:36px;width:auto;padding:0 22px}

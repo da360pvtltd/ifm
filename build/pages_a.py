@@ -45,11 +45,11 @@ def home():
         ('assets/img/testi-5.webp','Student story — Film Acting','50% 14%'),
     ]
     testi = ''.join(fcard(im, cap, play='3634c', pos=pos) for im, cap, pos in testi_items)
-    feats = [('16937','Learn From<br>Industry Professionals','Gain practical skills and industry insights from experienced mentors who bring real-world expertise to every session.'),
-             ('20889','Real Production<br>Experience','Get hands-on experience working on short films, in-house productions, and creative filmmaking projects.'),
-             ('30e8b','Auditions &amp; Industry<br>Exposure','Explore opportunities in films, television, advertisements, and fashion while building valuable industry connections.'),
-             ('85f70','Build Your Professional Portfolio','Create an impressive portfolio through practical assignments, photoshoots, and projects that showcase your talent.')]
-    feat_html = ''.join(f'<div class="h-feat f{i}"><img src="assets/fig/{ic}.svg" alt=""><h3>{t}</h3><p>{d}</p></div>' for i,(ic,t,d) in enumerate(feats,1))
+    feats = [('users','Learn From<br>Industry Professionals','Gain practical skills and industry insights from experienced mentors who bring real-world expertise to every session.'),
+             ('clap','Real Production<br>Experience','Get hands-on experience working on short films, in-house productions, and creative filmmaking projects.'),
+             ('star','Auditions &amp; Industry<br>Exposure','Explore opportunities in films, television, advertisements, and fashion while building valuable industry connections.'),
+             ('camera','Build Your Professional Portfolio','Create an impressive portfolio through practical assignments, photoshoots, and projects that showcase your talent.')]
+    feat_html = ''.join(f'<div class="h-feat f{i}"><span class="h-feat__icon" aria-hidden="true">{I[ic]}</span><h3>{t}</h3><p>{d}</p></div>' for i,(ic,t,d) in enumerate(feats,1))
     stars = [('s1','star-chinmayee','Chinmayee','IFM alumna · Model &amp; actor','50% 14%'),
              ('s2','star-ajay','Ajay','IFM alumnus · Model &amp; actor','50% 12%'),
              ('s3','star-divya','Divya Suresh','IFM alumna · Actor','58% 12%'),
