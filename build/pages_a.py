@@ -16,10 +16,17 @@ def home():
         ('modelling-course.html','tile-modeling','MODELING','50% 16%'),
         ('film-making-direction-course.html#direction','tile-direction','DIRECTION','50% 24%'),
         ('film-making-direction-course.html','tile-filmmaking','FILM MAKING','50% 22%')])
-    mq = ['mq-icw','mq-bigbang','mq-fdci','mq-hombale','mq-blenders','mq-orion','mq-lakme']
-    mqalt = ['India Couture Week','Big Bang 2019','FDCI','Hombale Films','Blenders Pride Fashion Tour','Orion Model Hunt 2026',"Lakm\u00e9 Fashion Week"]
-    seq = ['mq-lakme'] + mq*3
-    mq_html = ''.join(f'<img src="assets/fig/{m}.webp" alt="{mqalt[mq.index(m)] if k in range(1,8) else ""}"{"" if k in range(1,8) else " aria-hidden=\"true\""} loading="lazy">' for k,m in enumerate(seq))
+    mq = [
+        ('assets/fig/mq-icw.webp','India Couture Week'),
+        ('assets/fig/mq-bigbang.webp','Big Bang 2019'),
+        ('assets/fig/mq-fdci.webp','FDCI'),
+        ('assets/fig/mq-hombale.webp','Hombale Films'),
+        ('assets/fig/mq-blenders.webp','Blenders Pride Fashion Tour'),
+        ('assets/fig/mq-orion.webp','Orion Model Hunt 2026'),
+        ('assets/fig/mq-lakme.webp','Lakm\u00e9 Fashion Week'),
+        ('assets/logos/l-toi.webp','The Times of India')]
+    seq = [mq[-1]] + mq*3
+    mq_html = ''.join(f'<img src="{src}" alt="{alt if 1 <= k <= len(mq) else ""}"{"" if 1 <= k <= len(mq) else " aria-hidden=\"true\""} loading="lazy">' for k,(src,alt) in enumerate(seq))
     cls_items = [
         ('cr-1','On set: clapboard','50% 25%'),
         ('cr-2','Camera handling','50% 20%'),

@@ -203,7 +203,7 @@ body{font-family:var(--f-body);font-weight:300;background:#000}
 .h-mq__track{position:absolute;left:calc(-128 * var(--u));top:0;display:flex;animation:fxmq 38s linear infinite}
 .h-mq:hover .h-mq__track{animation-play-state:paused}
 .h-mq__track img{flex:none;width:calc(248 * var(--u));height:calc(121 * var(--u));margin-right:calc(-7 * var(--u))}
-@keyframes fxmq{to{transform:translateX(calc(-7 * 241 * var(--u)))}}
+@keyframes fxmq{to{transform:translateX(calc(-8 * 241 * var(--u)))}}
 
 /* CAROUSELS (classroom, productions, testimonials) */
 .fcar{position:relative}
@@ -516,8 +516,7 @@ body{font-family:var(--f-body)}
   .h-mq{position:relative;top:auto;left:auto;right:auto;margin-top:32px;height:auto;overflow:visible}
   .h-mq__track{position:static;left:auto;top:auto;display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;animation:none}
   .h-mq__track img{width:100%;height:64px;margin:0;object-fit:contain}
-  .h-mq__track img:nth-child(n+8){display:none}
-  .h-mq__track img:nth-child(7){grid-column:1/-1;justify-self:center;max-width:50%}
+  .h-mq__track img:first-child,.h-mq__track img:nth-child(n+10){display:none}
 
   .h-class,.h-prod,.h-testi{padding:56px 0 64px}
   .h-class__h,.h-testi .fh-sec,.h-gal .fh-sec{padding:0 20px}

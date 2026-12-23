@@ -96,7 +96,7 @@ def head(title, desc, page, canonical, og_img='assets/img/hero-stage.webp', extr
 <script>document.documentElement.style.setProperty("--vw",document.documentElement.clientWidth+"px")</script>
 <link rel="preload" href="assets/fonts/brigends.otf" as="font" type="font/otf" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=9">
-<link rel="stylesheet" href="assets/css/fx.css?v=9">
+<link rel="stylesheet" href="assets/css/fx.css?v=10">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"EducationalOrganization","name":"IFM Film Institute","alternateName":"IFM Indian Film Makers","foundingDate":"1995","url":"https://ifmfilminstitute.in/","telephone":"{TEL}","email":"{EMAIL}","address":{{"@type":"PostalAddress","streetAddress":"#35, next to Hotel Empire, Church Street, Brigade Road","addressLocality":"Bengaluru","postalCode":"560001","addressRegion":"Karnataka","addressCountry":"IN"}},"geo":{{"@type":"GeoCoordinates","latitude":12.9754,"longitude":77.6030}},"sameAs":["{IG_MAIN}","{IG_FILM}","{FB}","{YT}"]}}</script>
 {extra_ld}
 <script>window.IFM_CONFIG={{whatsapp:"{WA}",formEndpoint:"",newsletterEndpoint:""}};</script>
