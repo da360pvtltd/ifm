@@ -250,7 +250,7 @@ body{font-family:var(--f-body);font-weight:300;background:#000}
 .h-gold .fh-big{position:absolute;left:[[153]]}
 .h-gold__h1{top:[[140]]}
 .h-feat{position:absolute;top:[[373]];width:[[382]]}
-.h-feat__icon{display:grid;place-items:center;width:[[60]];height:[[60]];background:rgba(255,255,255,.24)}
+.h-feat__icon{display:grid;place-items:center;width:[[60]];height:[[60]];background:transparent}
 .h-feat__icon svg{width:[[34]];height:[[34]];color:#000}
 .h-feat h3{margin-top:[[23]];font-family:var(--f-body);font-weight:600;font-size:[[24]];line-height:[[26]];color:#000;opacity:.8}
 .h-feat h3{opacity:1}
