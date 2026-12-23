@@ -95,8 +95,8 @@ def head(title, desc, page, canonical, og_img='assets/img/hero-stage.webp', extr
 <link rel="icon" href="assets/fig/logo-header.png">
 <script>document.documentElement.style.setProperty("--vw",document.documentElement.clientWidth+"px")</script>
 <link rel="preload" href="assets/fonts/brigends.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=7">
-<link rel="stylesheet" href="assets/css/fx.css?v=7">
+<link rel="stylesheet" href="assets/css/site.css?v=9">
+<link rel="stylesheet" href="assets/css/fx.css?v=9">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"EducationalOrganization","name":"IFM Film Institute","alternateName":"IFM Indian Film Makers","foundingDate":"1995","url":"https://ifmfilminstitute.in/","telephone":"{TEL}","email":"{EMAIL}","address":{{"@type":"PostalAddress","streetAddress":"#35, next to Hotel Empire, Church Street, Brigade Road","addressLocality":"Bengaluru","postalCode":"560001","addressRegion":"Karnataka","addressCountry":"IN"}},"geo":{{"@type":"GeoCoordinates","latitude":12.9754,"longitude":77.6030}},"sameAs":["{IG_MAIN}","{IG_FILM}","{FB}","{YT}"]}}</script>
 {extra_ld}
 <script>window.IFM_CONFIG={{whatsapp:"{WA}",formEndpoint:"",newsletterEndpoint:""}};</script>
@@ -187,20 +187,18 @@ def footer():
  <div class="ftr__bottom"><p class="ftr__copy">Copyright © <span data-year>2026</span> IFM. All rights reserved.</p><p class="ftr__legal"><a href="privacy-policy.html">Privacy Policy</a><i aria-hidden="true"></i><a href="terms.html">Terms &amp; Conditions</a></p></div>
 </footer>
 <nav class="social-float" aria-label="Quick contact">
- <a href="tel:{TEL}" aria-label="Call IFM">{I['phone']}<span>Call</span></a>
- <a href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="Chat with IFM on WhatsApp">{I['wa'].replace('<svg','<svg fill="currentColor"')}<span>WhatsApp</span></a>
- <a href="{IG_MAIN}" target="_blank" rel="noopener" aria-label="Visit IFM on Instagram">{I['ig']}<span>Instagram</span></a>
+ <a href="tel:{TEL}" aria-label="Call IFM">{I['phone']}</a>
+ <a href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="Chat with IFM on WhatsApp">{I['wa'].replace('<svg','<svg fill="currentColor"')}</a>
 </nav>
 <nav class="mbar" aria-label="Quick actions">
- <a href="tel:{TEL}">{I['phone']} Call</a>
- <a href="https://wa.me/{WA}" target="_blank" rel="noopener">{I['wa'].replace('<svg','<svg fill="currentColor"')} WhatsApp</a>
- <a href="{IG_MAIN}" target="_blank" rel="noopener">{I['ig']} Instagram</a>
+ <a href="tel:{TEL}" aria-label="Call IFM">{I['phone']}</a>
+ <a href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="Chat with IFM on WhatsApp">{I['wa'].replace('<svg','<svg fill="currentColor"')}</a>
  <a class="go" href="contact.html#enquire">Enquire</a>
 </nav>
 <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/><path d="M12 8v12"/></svg>
 </button>
-<script src="assets/js/site.js?v=8" defer></script>
+<script src="assets/js/site.js?v=9" defer></script>
 </body>
 </html>'''
 
