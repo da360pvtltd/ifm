@@ -14,11 +14,13 @@ python3 -m http.server 8000   # then open http://localhost:8000
 |---|---|
 | index.html | / |
 | courses.html | /film-institute-in-bangalore-ifm-film-institute/ |
-| acting-course.html | /acting-courses/ |
-| modelling-course.html | /modelling/ |
-| film-making-direction-course.html | /film-making-direction-courses/ |
+| acting-classes-bangalore.html | /acting-courses/ |
+| modeling-courses-bangalore.html | /modelling/ |
+| film-academy-bangalore.html | /film-making-direction-courses/ |
+| film-direction-course-bangalore.html | new |
+| modeling-agency-bangalore.html | new |
 | film-making-workshop.html | /acting-and-film-making-activities/ |
-| about.html | /about-us-ifm-film-institute/ |
+| acting-academy-bangalore.html | /about-us-ifm-film-institute/ |
 | life-at-ifm.html | /classroom-activities/ |
 | runway-shows.html | /ifm-runway-shows/ |
 | our-stars.html | /meet-ifms-stars/ |
@@ -28,7 +30,12 @@ python3 -m http.server 8000   # then open http://localhost:8000
 | contact.html | /film-institute-in-bangalore-contact-us/ |
 | privacy-policy.html, terms.html, 404.html | new or replaced |
 
-Add 301 redirects from each old URL to its new page.
+## SEO
+
+- `build/seo_data.json` holds the titles, descriptions, keywords, social tags and FAQs from the SEO workbook. Edit copy there.
+- `build/seo.py` turns it into meta tags and structured data, and generates `sitemap.xml`, `robots.txt` and `.htaccess`.
+- Public addresses have no `.html` (for example `/acting-classes-bangalore`). `.htaccess` serves them and 301-redirects the old WordPress URLs. It needs Apache or LiteSpeed.
+- The live server already has a WordPress `.htaccess`. Paste our block above its rules; don't replace the file, or the blog archive will stop working.
 
 ## Matching the Figma
 
