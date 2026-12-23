@@ -185,9 +185,18 @@ $$('.h-form select').forEach(function(s){
 });
 
 /* header: solid on scroll */
-var hdr = $('.hdr');
-function onScroll(){ if(hdr && !hdr.classList.contains('hdr--solid')) hdr.classList.toggle('is-solid', window.scrollY > 40); }
+var hdr = $('.hdr'), backToTop = $('.back-to-top');
+function onScroll(){
+  if(hdr && !hdr.classList.contains('hdr--solid')) hdr.classList.toggle('is-solid', window.scrollY > 40);
+  if(backToTop) backToTop.hidden = window.scrollY <= 300;
+}
 window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+if(backToTop){
+  backToTop.addEventListener('click', function(){
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0, behavior:reduceMotion ? 'auto' : 'smooth'});
+  });
+}
 
 /* navigation drawer (accessible: backdrop, Escape, inert background, focus return) */
 var burger = $('.burger'), drawer = $('#drawer'), backdrop = $('.drawer-backdrop'), drawerClose = $('.drawer__close');
@@ -197,7 +206,7 @@ function setDrawer(open, restoreFocus){
   burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-  $$('main, footer, .mbar, .social-float').forEach(function(el){
+  $$('main, footer, .mbar, .social-float, .back-to-top').forEach(function(el){
     if('inert' in el) el.inert = open;
   });
   if(open){

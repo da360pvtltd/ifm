@@ -197,7 +197,10 @@ def footer():
  <a href="{IG_MAIN}" target="_blank" rel="noopener">{I['ig']} Instagram</a>
  <a class="go" href="contact.html#enquire">Enquire</a>
 </nav>
-<script src="assets/js/site.js?v=7" defer></script>
+<button class="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/><path d="M12 8v12"/></svg>
+</button>
+<script src="assets/js/site.js?v=8" defer></script>
 </body>
 </html>'''
 
