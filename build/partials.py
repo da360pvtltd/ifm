@@ -1,5 +1,6 @@
 # Shared partials for the IFM static site build
 from seo import seo_faqs, meta_tags, json_ld
+import videos
 
 PHONE = "+91 96114 34987"
 TEL = "+919611434987"
@@ -109,7 +110,7 @@ def head(page, title=None, desc=None, faqs=None):
 <script>document.documentElement.style.setProperty("--vw",document.documentElement.clientWidth+"px")</script>
 <link rel="preload" href="assets/fonts/brigends.otf" as="font" type="font/otf" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=9">
-<link rel="stylesheet" href="assets/css/fx.css?v=14">
+<link rel="stylesheet" href="assets/css/fx.css?v=15">
 {json_ld(page, ORG, title, desc, faqs)}
 <script>window.IFM_CONFIG={{whatsapp:"{WA}",formEndpoint:"",newsletterEndpoint:""}};</script>
 </head>
@@ -212,7 +213,7 @@ def footer():
 <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/><path d="M12 8v12"/></svg>
 </button>
-<script src="assets/js/site.js?v=10" defer></script>
+<script src="assets/js/site.js?v=11" defer></script>
 </body>
 </html>'''
 
@@ -276,12 +277,31 @@ def carousel(items_html, extra_cls=''):
  <div class="carousel__ctrl"><span class="carousel__bar"><i></i></span><button type="button" class="cbtn" data-prev aria-label="Previous">{I['left']}</button><span class="carousel__count">1 / 1</span><button type="button" class="cbtn" data-next aria-label="Next">{I['right']}</button><span class="carousel__bar" style="visibility:hidden"></span></div>
 </div>'''
 
+def short_attr(vid):
+    return ' data-short' if videos.BY_ID.get(vid, {}).get('short') else ''
+
+def yt(vid, title):
+    return f'<div class="yt" data-id="{vid}" data-title="{title}"><button type="button" aria-label="Play video: {title}">{I["play"]}</button></div>'
+
+def vidrow(heading, text, items, cls=''):
+    """A section with a carousel of YouTube videos: items = [(id, caption)]"""
+    cards = ''.join(vcard(None, cap, vid=v) for v,cap in items)
+    return f'<section class="sec {cls}"><div class="wrap sec-head"><h2 class="h2">{heading}</h2><p>{text}</p></div>{carousel(cards)}</section>'
+
+# Every story plays that person's own video
+STORIES = [('testi-1.webp','Agutsya, IFM Mr. India 2024','JBHgn99PBMM'),('testi-2.webp','Pravalika','2Bvk_I9bXbU'),('testi-3.webp','Chinmayee Yoga Deepthi','wPpkwgxsUS8'),('testi-4.webp','Chinmayee','hSLjNP6V3Qs'),('testi-5.webp','Nischal Talpady','TIeoCBxeq9A'),
+    (None,'Amrita Raj','YV6ScKuEj3M'),(None,'Lakshita Tilagaraj, Miss Grand India 2026','QRrZs0cZSSw'),(None,'Shipra Singh, IFM Miss India Supermodel 2026','ht2DZN_JxmU'),(None,'Revanth','tE40fEwqypU'),(None,'Aranya','9ojKjLie3pw'),(None,'Sania','qi_zmCRVVg4'),(None,'Adarsh','VhKyaunBK5M'),(None,'Ashley','FxwIR5sdEfw'),(None,'Tarun Royal','ek8UpZR5e0Q'),(None,'Krishna Kumari','mfndkG6_cDc'),(None,'Dr. Aiswarya','uXpAH5ffCYc'),(None,'Chetana','CyjtbTvaYC0'),(None,'Avni','F5jHRwqNnWQ'),(None,'Madhura Suresh, Miss South India','OPyTY2GJD3A')]
+
 def vcard(img, cap='', vid='TODO', wide=False, alt='', pos=''):
+    """img=None uses the video's own YouTube thumbnail."""
     w = ' vcard--wide' if wide else ''
+    if img is None:
+        img = videos.thumb(vid)
+        if not videos.BY_ID[vid]['portrait']: w += ' vcard--16x9'
     c = f'<span class="vcard__cap">{cap}</span>' if cap else ''
     st = f' style="object-position:{pos}"' if pos else ''
-    src = img if img.startswith('assets/') else f'assets/img/{img}'
-    return f'<figure class="vcard{w}" style="margin:0"><img src="{src}" alt="{alt or cap}" loading="lazy"{st}><button type="button" class="vcard__play" data-video="{vid}" aria-label="Play video{": "+cap if cap else ""}"><span>{I["play"]}</span></button>{c}</figure>'
+    src = img if img.startswith(('assets/','https://')) else f'assets/img/{img}'
+    return f'<figure class="vcard{w}" style="margin:0"><img src="{src}" alt="{alt or cap}" loading="lazy"{st}><button type="button" class="vcard__play" data-video="{vid}"{short_attr(vid)} aria-label="Play video{": "+cap if cap else ""}"><span>{I["play"]}</span></button>{c}</figure>'
 
 def faq(items, numbered=False):
     out = []
