@@ -52,6 +52,9 @@ I = {
  'chev':'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>',
 }
 
+# Google Apps Script web app URL (ends in /exec). Code: google-apps-script/Code.gs
+FORM_URL = 'https://script.google.com/macros/s/AKfycbzFu72IhWS17NTGKJwPEIlksbsiNq7TaUyDnzgo4zyrHGc-xyF4YX0N8c5JHRe3xew/exec'
+
 COURSES = [
  ('film-acting','Film Acting Course'),
  ('screen-acting','Screen Acting Course'),
@@ -112,7 +115,7 @@ def head(page, title=None, desc=None, faqs=None):
 <link rel="stylesheet" href="assets/css/site.css?v=9">
 <link rel="stylesheet" href="assets/css/fx.css?v=15">
 {json_ld(page, ORG, title, desc, faqs)}
-<script>window.IFM_CONFIG={{whatsapp:"{WA}",formEndpoint:"",newsletterEndpoint:""}};</script>
+<script>window.IFM_CONFIG={{whatsapp:"{WA}",formEndpoint:"{FORM_URL}"}};</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -213,7 +216,7 @@ def footer():
 <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/><path d="M12 8v12"/></svg>
 </button>
-<script src="assets/js/site.js?v=11" defer></script>
+<script src="assets/js/site.js?v=12" defer></script>
 </body>
 </html>'''
 

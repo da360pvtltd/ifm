@@ -42,7 +42,7 @@ def audit():
       '<strong>Mentor photos</strong> — JN Ravi and Siri Ramesh in the Figma file look like stock photos (Siri Ramesh shows a man at a laptop). Replace with real portraits and add short bios.',
       '<strong>Testimonial &amp; classroom videos</strong> — carousels open a "coming soon" message until each card\'s <code>data-video</code> gets a YouTube ID. The four runway/production embeds use the real IDs from the live site.',
       '<strong>Hero video</strong> — hero uses the Figma still; swap in a <code>&lt;video&gt;</code> when footage is ready.',
-      '<strong>Form delivery</strong> — with no backend set, forms validate and then open WhatsApp pre-filled with the enquiry. Set <code>formEndpoint</code> in <code>window.IFM_CONFIG</code> (Formspree, Google Apps Script, CRM webhook) to POST JSON instead.',
+      '<strong>Form delivery</strong> — forms are saved to a Google Sheet through Google Apps Script. If the sheet cannot be reached, WhatsApp opens pre-filled with the enquiry.',
       '<strong>Workshop details</strong> — the live page has none; dates, duration and fee need adding.',
       '<strong>Fonts</strong> — Brigends Expanded and Brittany Signature are personal-use demo downloads; buy web licences before launch. The demo Brigends draws a "DEMO VERSION" badge instead of digits, &amp;, ? and @, so the CSS routes those characters to Montserrat Bold until the licensed file is dropped in.',
       '<strong>Image sources</strong> — several Figma images are screenshots, not originals: three course photos carried Magnific AI-editor toolbars and watermarks (replaced here with real IFM class photos), and some gallery shots include carousel arrows. Swap in the original photo files before launch.',

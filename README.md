@@ -63,10 +63,8 @@ You can also edit the generated `.html` files directly, but those edits are lost
 
 All forms validate in the browser, including Indian mobile numbers. Submission works like this:
 
-- If `formEndpoint` is set in `window.IFM_CONFIG` (in `build/partials.py`, `head()`), the form POSTs JSON to it. Formspree, Google Apps Script and CRM webhooks all work.
+- `FORM_URL` in `build/partials.py` holds the Google Apps Script web app URL. Set it, then run the build. Every form, including the newsletter, is saved to the Google Sheet. The script and its setup steps are in `google-apps-script/Code.gs`.
 - If no endpoint is set, or the request fails, WhatsApp opens to +91 96114 34987 with the enquiry pre-filled.
-
-To add newsletter sign-ups, set `newsletterEndpoint`.
 
 ## Videos
 

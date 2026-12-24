@@ -153,7 +153,7 @@ def stars():
    {field('name','Full name',ph='Your name',auto='name').replace('{fid}','al')}
    {field('phone','Phone','tel',ph='10-digit mobile',auto='tel').replace('{fid}','al')}
    <div class="field"><label for="f-course-al">Course at IFM <span class="req">*</span></label><select class="select" id="f-course-al" name="course" required>{course_options()}</select><span class="err"></span></div>
-   {field('city','Batch year','text',req=False,ph='e.g. 2019').replace('{fid}','al')}
+   {field('batch_year','Batch year','text',req=False,ph='e.g. 2019').replace('{fid}','al')}
    {field('message','Your work — films, shows, brands, links','textarea',ph='Titles, roles, Instagram or IMDb links',full=True).replace('{fid}','al')}
    <div class="field full"><label class="check"><input type="checkbox" name="consent" value="yes" required> <span>I'm happy for IFM to feature my name, photo and work.</span></label><span class="err"></span></div>
    <div class="full"><button class="btn btn--gold" type="submit">Submit my work</button></div>
