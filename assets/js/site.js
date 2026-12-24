@@ -81,10 +81,12 @@ document.addEventListener('click', function(e){
 $$('[data-hero-yt]').forEach(function(wrap){
   var id = wrap.getAttribute('data-hero-yt');
   if(!id) return;
+  var start = parseInt(wrap.getAttribute('data-hero-start'), 10) || 0;
   var origin = location.origin && location.origin !== 'null' ? '&origin=' + encodeURIComponent(location.origin) : '';
   var src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id)
     + '?autoplay=1&mute=1&loop=1&playlist=' + encodeURIComponent(id)
-    + '&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1' + origin;
+    + '&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1'
+    + (start ? '&start=' + start : '') + origin;
   var iframe = document.createElement('iframe');
   iframe.src = src;
   iframe.title = 'IFM Film Institute showreel background';
@@ -97,10 +99,31 @@ $$('[data-hero-yt]').forEach(function(wrap){
   });
   wrap.appendChild(iframe);
   var hero = wrap.closest('.h-hero'), btn = hero && $('[data-hero-toggle]', hero), userPaused = false;
-  function sendYT(fn){
+  function sendYT(fn, args){
     if(iframe.contentWindow){
-      iframe.contentWindow.postMessage(JSON.stringify({event:'command', func: fn, args: []}), '*');
+      iframe.contentWindow.postMessage(JSON.stringify({event:'command', func: fn, args: args || []}), '*');
     }
+  }
+  /* YouTube's loop restarts at 0:00 (the start param only covers the first play),
+     so jump back to the start point just before the video ends. */
+  if(start){
+    var duration = 0, lastSeek = 0;
+    iframe.addEventListener('load', function(){
+      iframe.contentWindow.postMessage(JSON.stringify({event:'listening', id: 1, channel: 'widget'}), '*');
+    });
+    window.addEventListener('message', function(e){
+      if(e.source !== iframe.contentWindow || typeof e.data !== 'string') return;
+      var info;
+      try { info = JSON.parse(e.data).info; } catch(err){ return; }
+      if(!info) return;
+      if(info.duration) duration = info.duration;
+      if(typeof info.currentTime !== 'number' || duration <= start + 1) return;
+      var t = info.currentTime, now = Date.now();
+      if((t > duration - 0.7 || (t > 0 && t < start - 1)) && now - lastSeek > 1500){
+        lastSeek = now;
+        sendYT('seekTo', [start, true]);
+      }
+    });
   }
   if(btn){
     btn.hidden = false;

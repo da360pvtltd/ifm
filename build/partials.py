@@ -1,14 +1,30 @@
 # Shared partials for the IFM static site build
+from seo import seo_faqs, meta_tags, json_ld
+
 PHONE = "+91 96114 34987"
 TEL = "+919611434987"
 WA = "919611434987"
 EMAIL = "ifmfilminstitute@gmail.com"
-ADDR = "#35, next to Hotel Empire, Church Street, Brigade Road, Bengaluru 560001"
-MAPS = "https://maps.app.goo.gl/1bZGfjKk7HvLUghW6"
+STREET = "35, Church Gate, next to Hotel High Gates, Church Street, Mahatma Gandhi Rd"
+ADDR = STREET + ", Bengaluru, Karnataka 560001"
+HOURS = "Open daily, 9:30 am – 8 pm"
+MAPS = "https://maps.app.goo.gl/EgMPBeAuwLhHKcUr9"
 IG_MAIN = "https://www.instagram.com/ifm_modeling_agency/"
 IG_FILM = "https://www.instagram.com/ifm_film_institute/"
-FB = "https://www.facebook.com/star.creator.film.makers"
+FB = "https://www.facebook.com/star.creators.since1995"
 YT = "https://www.youtube.com/@ifmindianfilmmakers6830"
+PIN = "https://www.pinterest.com/ifmfilminstitute/"
+
+ORG = {
+ 'name': 'IFM Film Institute', 'alternateName': 'IFM Indian Film Makers', 'foundingDate': '1995',
+ 'description': 'IFM Film Institute in Bangalore offers practical training for aspiring actors, filmmakers and models through acting classes, filmmaking courses and modeling courses.',
+ 'logo': 'https://ifmfilminstitute.in/assets/fig/logo-header.png', 'image': 'https://ifmfilminstitute.in/assets/fig/hero.webp',
+ 'telephone': TEL, 'email': EMAIL,
+ 'address': {'@type': 'PostalAddress', 'streetAddress': STREET, 'addressLocality': 'Bengaluru', 'addressRegion': 'Karnataka', 'postalCode': '560001', 'addressCountry': 'IN'},
+ 'geo': {'@type': 'GeoCoordinates', 'latitude': 12.9754073, 'longitude': 77.6029954}, 'hasMap': MAPS,
+ 'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], 'opens': '09:30', 'closes': '20:00'}],
+ 'sameAs': [IG_MAIN, IG_FILM, FB, YT, PIN],
+}
 
 I = {
  'phone':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
@@ -40,9 +56,9 @@ COURSES = [
  ('screen-acting','Screen Acting Course'),
  ('film-making','Film Making Course'),
  ('film-direction','Film Direction Course'),
- ('female-modelling','Female Modelling'),
- ('male-modelling','Male Modelling'),
- ('kids-teen-modelling','Kids & Teen Modelling'),
+ ('female-modelling','Female Modeling'),
+ ('male-modelling','Male Modeling'),
+ ('kids-teen-modelling','Kids & Teen Modeling'),
  ('workshop','Film Making Workshop'),
  ('not-sure','Not sure yet — help me choose'),
 ]
@@ -50,11 +66,13 @@ COURSES = [
 NAV = [
  ('index.html','Home',None),
  ('courses.html','Courses',[
-   ('acting-course.html','Acting','Film & screen acting'),
-   ('modelling-course.html','Modelling','Female, male, kids & teen'),
-   ('film-making-direction-course.html','Film Making & Direction','Foundation to advanced'),
+   ('acting-classes-bangalore.html','Acting','Film & screen acting'),
+   ('modeling-courses-bangalore.html','Modeling','Female, male, kids & teen'),
+   ('film-academy-bangalore.html','Film Making','Foundation to advanced'),
+   ('film-direction-course-bangalore.html','Film Direction','Direct your own short film'),
    ('film-making-workshop.html','Film Making Workshop','Short-format intensive'),
    ('courses.html','All courses','Compare & find your fit'),
+   ('modeling-agency-bangalore.html','Modeling Agency','Book talent or join as a model'),
  ]),
  ('life-at-ifm.html','Life @IFM',[
    ('life-at-ifm.html','Classroom & Productions','Inside the studio'),
@@ -62,8 +80,8 @@ NAV = [
    ('gallery.html','Gallery','Moments that tell our story'),
  ]),
  ('our-stars.html','Our Stars',None),
- ('about.html','About',[
-   ('about.html','About IFM','30+ years · Since 1995'),
+ ('acting-academy-bangalore.html','About',[
+   ('acting-academy-bangalore.html','About IFM','30+ years · Since 1995'),
    ('clients.html','Brands & Media','Who we work with'),
    ('blog.html','Blog','Career guides'),
  ]),
@@ -77,28 +95,22 @@ def course_options(selected=None, include_blank=True):
         out.append(f'<option value="{v}"{s}>{l}</option>')
     return ''.join(out)
 
-def head(title, desc, page, canonical, og_img='assets/img/hero-stage.webp', extra_ld=''):
+def head(page, title=None, desc=None, faqs=None):
+    """title/desc are only needed for pages that are not in seo_data.json."""
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
 <meta name="claude:search" content="A multi-page website for a film, acting and modelling school, styled black and gold with large display type. Visitors browse courses, a course-finder quiz, runway shows, alumni, a filterable gallery and enquiry forms. A film institute or acting academy site redesign.">
-<meta name="description" content="{desc}">
-<link rel="canonical" href="https://ifmfilminstitute.in/{canonical}">
-<meta property="og:type" content="website">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
-<meta property="og:image" content="{og_img}">
+{meta_tags(page, title, desc)}
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/fig/logo-header.png">
 <script>document.documentElement.style.setProperty("--vw",document.documentElement.clientWidth+"px")</script>
 <link rel="preload" href="assets/fonts/brigends.otf" as="font" type="font/otf" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=9">
-<link rel="stylesheet" href="assets/css/fx.css?v=13">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"EducationalOrganization","name":"IFM Film Institute","alternateName":"IFM Indian Film Makers","foundingDate":"1995","url":"https://ifmfilminstitute.in/","telephone":"{TEL}","email":"{EMAIL}","address":{{"@type":"PostalAddress","streetAddress":"#35, next to Hotel Empire, Church Street, Brigade Road","addressLocality":"Bengaluru","postalCode":"560001","addressRegion":"Karnataka","addressCountry":"IN"}},"geo":{{"@type":"GeoCoordinates","latitude":12.9754,"longitude":77.6030}},"sameAs":["{IG_MAIN}","{IG_FILM}","{FB}","{YT}"]}}</script>
-{extra_ld}
+<link rel="stylesheet" href="assets/css/fx.css?v=14">
+{json_ld(page, ORG, title, desc, faqs)}
 <script>window.IFM_CONFIG={{whatsapp:"{WA}",formEndpoint:"",newsletterEndpoint:""}};</script>
 </head>
 <body>
@@ -108,11 +120,13 @@ def head(title, desc, page, canonical, og_img='assets/img/hero-stage.webp', extr
 FNAV = [
  ('index.html','Home',None,'is-home'),
  ('courses.html','Courses',[
-   ('acting-course.html','Acting','Film & screen acting'),
-   ('modelling-course.html','Modelling','Female, male, kids & teen'),
-   ('film-making-direction-course.html','Film Making & Direction','Foundation to advanced'),
+   ('acting-classes-bangalore.html','Acting','Film & screen acting'),
+   ('modeling-courses-bangalore.html','Modeling','Female, male, kids & teen'),
+   ('film-academy-bangalore.html','Film Making','Foundation to advanced'),
+   ('film-direction-course-bangalore.html','Film Direction','Direct your own short film'),
    ('film-making-workshop.html','Film Making Workshop','Short-format intensive'),
    ('courses.html','All courses','Compare & find your fit'),
+   ('modeling-agency-bangalore.html','Modeling Agency','Book talent or join as a model'),
  ],''),
  ('life-at-ifm.html','Life @IFM',[
    ('life-at-ifm.html','Classroom & Productions','Inside the studio'),
@@ -125,7 +139,7 @@ FNAV = [
  ],''),
  ('index.html#testimonials','Testimonial',None,''),
 ]
-CURRENT = {'courses.html':'courses.html','acting-course.html':'courses.html','modelling-course.html':'courses.html','film-making-direction-course.html':'courses.html','film-making-workshop.html':'courses.html',
+CURRENT = {'courses.html':'courses.html','acting-classes-bangalore.html':'courses.html','modeling-courses-bangalore.html':'courses.html','film-academy-bangalore.html':'courses.html','film-direction-course-bangalore.html':'courses.html','film-making-workshop.html':'courses.html','modeling-agency-bangalore.html':'courses.html',
            'life-at-ifm.html':'life-at-ifm.html','runway-shows.html':'life-at-ifm.html','gallery.html':'life-at-ifm.html','our-stars.html':'our-stars.html','index.html':'index.html'}
 
 def header(page, solid=False):
@@ -142,7 +156,7 @@ def header(page, solid=False):
             items.append(f'<li><a href="{href}"{c}{ac}>{label}</a></li>')
     groups = [('Courses',[(h,l) for h,l,d in FNAV[1][2]]),
               ('Life @IFM',[('life-at-ifm.html','Classroom & Productions'),('runway-shows.html','Runway Shows'),('gallery.html','Gallery'),('our-stars.html','Our Stars')]),
-              ('About IFM',[('about.html','About'),('clients.html','Brands & Media'),('blog.html','Blog'),('contact.html','Contact')])]
+              ('About IFM',[('acting-academy-bangalore.html','About'),('clients.html','Brands & Media'),('blog.html','Blog'),('contact.html','Contact')])]
     home_cur = ' aria-current="page"' if page=='index.html' else ''
     drawer = f'<a href="index.html"{home_cur}>Home</a>' + ''.join(f'<p class="group">{g}</p><div class="sub">' + ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==page else ""}>{l}</a>' for h,l in links) + '</div>' for g,links in groups)
     cls = 'hdr hdr--solid' if solid else 'hdr'
@@ -162,12 +176,12 @@ def header(page, solid=False):
 '''
 
 def footer():
-    ql = [('index.html','Home'),('about.html','About'),('courses.html','Courses'),('life-at-ifm.html','Life@IFM'),('life-at-ifm.html#productions','Student Work'),('gallery.html','Gallery'),('index.html#testimonials','Testimonial'),('contact.html','Contact')]
-    svc = [('modelling-course.html#female','Female Modeling'),('modelling-course.html#male','Male Modeling'),('modelling-course.html#kids','Kids & Teenage Modeling'),('acting-course.html','Film Acting Course'),('film-making-direction-course.html#direction','Film Direction Course'),('film-making-direction-course.html','Film Making Course')]
+    ql = [('index.html','Home'),('acting-academy-bangalore.html','About'),('courses.html','Courses'),('life-at-ifm.html','Life@IFM'),('life-at-ifm.html#productions','Student Work'),('gallery.html','Gallery'),('index.html#testimonials','Testimonial'),('contact.html','Contact')]
+    svc = [('modeling-courses-bangalore.html#female','Female Modeling'),('modeling-courses-bangalore.html#male','Male Modeling'),('modeling-courses-bangalore.html#kids','Kids & Teenage Modeling'),('acting-classes-bangalore.html','Film Acting Course'),('film-direction-course-bangalore.html','Film Direction Course'),('film-academy-bangalore.html','Film Making Course'),('modeling-agency-bangalore.html','Modeling Agency')]
     li = lambda xs: ''.join(f'<li><a href="{h}">{l.replace("&","&amp;")}</a></li>' for h,l in xs)
     return f'''<footer class="ftr">
  <a class="ftr__logo" href="index.html" aria-label="IFM home"><img src="assets/fig/logo-footer.png" alt="IFM Indian Film Makers" width="391" height="350"></a>
- <p class="ftr__about">Building actors, models and filmmakers in Bengaluru for 30+ years — since 1995.</p>
+ <p class="ftr__about">Building actors, models and filmmakers in Bengaluru for 30+ years - since 1995.</p>
  <span class="ftr__rule" aria-hidden="true"></span>
  <p class="ftr__follow">Follow On Socials</p>
  <ul class="ftr__social">
@@ -198,7 +212,7 @@ def footer():
 <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/><path d="M12 8v12"/></svg>
 </button>
-<script src="assets/js/site.js?v=9" defer></script>
+<script src="assets/js/site.js?v=10" defer></script>
 </body>
 </html>'''
 
@@ -275,11 +289,6 @@ def faq(items, numbered=False):
         n = f'<span><span class="n">{i:02d}</span>{q}</span>' if numbered else q
         out.append(f'<details><summary>{n}</summary><div class="acc__body">{a}</div></details>')
     return '<div class="acc">' + ''.join(out) + '</div>'
-
-def faq_ld(items):
-    import json, re
-    ents = [{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub('<[^>]+>','',a)}} for q,a in items]
-    return '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":ents}) + '</script>'
 
 LOGOS = [('l-icw','India Couture Week'),('l-bigbang','Big Bang 2019'),('l-fdci','Fashion Design Council of India'),('l-hombale','Hombale Films'),('l-blenders','Blenders Pride Fashion Tour'),('l-orion','Orion Model Hunt 2026'),('l-lakme','Lakmé Fashion Week'),('l-blrmodelhunt','BLR Model Hunt 2026')]
 def marquee():
