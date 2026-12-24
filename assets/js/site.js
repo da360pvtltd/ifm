@@ -541,7 +541,9 @@ $$('form[data-form]').forEach(function(form){
     var hp = $('.hp input', form); if(hp && hp.value) return;
     var ok = fieldsIn(form).map(validateField).every(Boolean);
     if(!ok){ var first = $('.is-invalid input, .is-invalid select, .is-invalid textarea', form); if(first) first.focus(); return; }
-    var data = {}; fieldsIn(form).forEach(function(f){ if(f.closest('[hidden]')) return; if((f.type==='radio'||f.type==='checkbox') && !f.checked) return; data[f.name] = f.value; });
+    if(steps.length && cur < steps.length - 1){ showStep(cur + 1); return; } // Enter on an early step moves on, it does not send
+    var data = {}; fieldsIn(form).forEach(function(f){ if(f.closest('[data-show-if][hidden]')) return; if((f.type==='radio'||f.type==='checkbox') && !f.checked) return; data[f.name] = f.value; });
+    if(data.course && cs) data.course = cs.options[cs.selectedIndex].text;
     data.form = form.getAttribute('data-form'); data.page = location.pathname; data.submitted = new Date().toISOString();
     var btn = $('[type=submit]', form); if(btn){ btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending…'; }
     var endpoint = form.getAttribute('data-endpoint') || CFG.formEndpoint;
@@ -551,17 +553,28 @@ $$('form[data-form]').forEach(function(form){
       if(btn){ btn.disabled=false; btn.textContent = btn.dataset.label; }
     }
     if(endpoint){
-      fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-        .then(function(r){ if(!r.ok) throw 0; done(false); })
+      postForm(endpoint, data)
+        .then(function(){ done(false); })
         .catch(function(){ sendWA(data); done(true); });
     } else { sendWA(data); done(true); }
   });
 });
+/* Google Apps Script can't answer a CORS preflight, so the JSON goes as plain text.
+   It also replies 200 on errors: only {"ok":true} means the form was saved. */
+function postForm(url, data){
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = ctl && setTimeout(function(){ ctl.abort(); }, 25000);
+  return fetch(url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data), signal: ctl ? ctl.signal : undefined})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(j){ clearTimeout(timer); if(!j || j.ok !== true) throw new Error('Not saved'); });
+}
 function sendWA(d){
   var lines = ['Hi IFM, I would like to know more.'];
-  var labels = {name:'Name',phone:'Phone',email:'Email',course:'Course',batch:'Batch',age:'Age',parent:'Parent/Guardian',city:'City',company:'Company',project:'Project',talent:'Talent needed',date:'Shoot date',message:'Message',contact_time:'Best time to call',experience:'Experience'};
+  var labels = {name:'Name',phone:'Phone',email:'Email',course:'Course',batch:'Batch',age:'Age',parent:'Parent/Guardian',city:'City',company:'Company',project:'Project',batch_year:'Batch year',talent:'Talent needed',date:'Shoot date',message:'Message',contact_time:'Best time to call',experience:'Experience'};
   Object.keys(labels).forEach(function(k){ if(d[k]) lines.push(labels[k]+': '+d[k]); });
-  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  var url = 'https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));
+  var w = window.open(url, '_blank');
+  if(w) w.opener = null; else location.href = url; // pop-up blocked: open it in this tab so the enquiry isn't lost
 }
 
 /* newsletter */
@@ -578,9 +591,13 @@ $$('form[data-newsletter]').forEach(function(f){
       return;
     }
     if(err) err.textContent = '';
-    var ep = CFG.newsletterEndpoint;
-    if(ep){ fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:val})}).catch(function(){}); }
-    f.innerHTML = '<p class="gold" role="status">Thanks — you\'re on the list.</p>';
+    function failed(){ if(btn) btn.disabled = false; if(err) err.textContent = 'Sorry, that didn\'t go through. Please try again.'; }
+    var ep = CFG.newsletterEndpoint || CFG.formEndpoint, btn = $('button', f);
+    if(!ep){ failed(); return; }
+    if(btn) btn.disabled = true;
+    postForm(ep, {form:'newsletter', email:val, page:location.pathname})
+      .then(function(){ f.innerHTML = '<p class="gold" role="status">Thanks — you\'re on the list.</p>'; })
+      .catch(failed);
   });
 });
 
