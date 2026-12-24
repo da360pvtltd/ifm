@@ -361,7 +361,7 @@ document.addEventListener('click', function(e){
     e.preventDefault();
     var id = v.getAttribute('data-video');
     if(id && id.indexOf('TODO') !== 0){
-      openModal('<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="IFM video"></iframe>', 'Video player');
+      openModal('<iframe'+(v.hasAttribute('data-short')?' class="is-short"':'')+' src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="IFM video"></iframe>', 'Video player');
     } else {
       openModal('<div class="modal__msg"><h3 class="h3 gold">Video preview coming soon</h3><p class="muted mt-s">Watch student reels, classroom sessions and runway highlights on our YouTube channel.</p><div class="flex mt-m" style="justify-content:center"><a class="btn btn--cta" href="'+YT_CHANNEL+'" target="_blank" rel="noopener">Watch on YouTube</a></div></div>', 'Video preview');
     }
@@ -376,6 +376,40 @@ $$('.yt').forEach(function(y){
     y.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="'+escHtml(y.getAttribute('data-title')||'IFM video')+'"></iframe>';
   }, {once:true});
 });
+
+/* full video library (Life @IFM): list comes from videos.js */
+var vlib = $('#vlib');
+if(vlib && window.IFM_VIDEOS) (function(){
+  var cat = 'all', shown = 0, STEP = 12, more = $('#vlib-more'), count = $('.vlib__count'), chips = $$('[data-vcat]'), list = [];
+  function card(v){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'vitem' + (v[4] ? '' : ' vitem--16x9');
+    b.setAttribute('data-video', v[0]);
+    if(v[3]) b.setAttribute('data-short', '');
+    b.innerHTML = '<span class="vitem__img"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/'+v[0]+'/'+(v[4]?'oardefault':'hqdefault')+'.jpg"><i aria-hidden="true"></i></span><span class="vitem__t"></span>';
+    b.lastChild.textContent = v[1];
+    b.setAttribute('aria-label', 'Play video: ' + v[1]);
+    return b;
+  }
+  function add(focus){
+    var first = null;
+    list.slice(shown, shown + STEP).forEach(function(v){ var c = card(v); if(!first) first = c; vlib.appendChild(c); });
+    shown = Math.min(shown + STEP, list.length);
+    more.hidden = shown >= list.length;
+    count.textContent = 'Showing ' + shown + ' of ' + list.length + ' videos';
+    if(focus && first) first.focus({preventScroll:true});
+  }
+  function pick(c){
+    cat = c; shown = 0; vlib.innerHTML = '';
+    list = window.IFM_VIDEOS.filter(function(v){ return cat === 'all' || v[2] === cat; });
+    chips.forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-vcat') === cat); });
+    add();
+  }
+  chips.forEach(function(x){ x.addEventListener('click', function(){ pick(x.getAttribute('data-vcat')); }); });
+  more.addEventListener('click', function(){ add(true); });
+  pick('all');
+})();
 
 /* filter chips */
 $$('[data-filter-group]').forEach(function(g){

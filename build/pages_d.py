@@ -24,7 +24,7 @@ def direction():
  <aside class="panel panel--sticky" id="enquire-side">{enquiry_form('direction','film-direction','Get the brochure &amp; fees',submit='Send me details')}</aside>
 </div></section>
 <section class="sec sec--ink"><div class="wrap"><div class="sec-head"><h2 class="h2">How it<br>works</h2><p>From your first call to your first directing credit.</p></div><ol class="journey">{journey}</ol></div></section>
-<section class="sec"><div class="wrap"><div class="grid g2"><div class="yt" data-id="LLrY2bJmq_c" data-title="IFM production"><button aria-label="Play video">{I['play']}</button></div><div><h2 class="h2">Made at IFM</h2><p class="lead mt-s">Student films and in-house productions, released on the IFM Indian Film Makers YouTube channel.</p><a class="btn btn--ghost mt-m" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a></div></div></div></section>
+<section class="sec"><div class="wrap"><div class="grid g2">{yt('1PcKF-ib4D0','Antibiotic, short film directed by IFM students')}<div><h2 class="h2">Made at IFM</h2><p class="lead mt-s">Student films and in-house productions, released on the IFM Indian Film Makers YouTube channel.</p><a class="btn btn--ghost mt-m" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a></div></div></div></section>
 <section class="sec sec--gold"><div class="wrap"><div class="sec-head"><h2 class="h2">Your<br>mentors</h2><p>Directors and educators who work in the industry.</p></div>{mentors_grid()}</div></section>
 <section class="sec"><div class="wrap split split--top"><h2 class="h2">Film direction<br>FAQs</h2>{faq(fq)}</div></section>
 {spotlight('direction-b')}
@@ -58,6 +58,7 @@ def agency():
  <div><h2 class="h2">Book<br>talent</h2><p class="lead mt-s">Tell us the brief and we'll share matching profiles.</p><ul class="ticks mt-m"><li>TV commercials and digital brand ads</li><li>Print, catalogue and e-commerce shoots</li><li>Runway shows and fashion events</li><li>Kids and teen casting</li></ul><p class="mt-m"><a class="link-arrow" href="clients.html">See brands we've worked with</a></p></div>
  <div class="panel">{casting_form('ag')}</div>
 </div></section>
+{vidrow('On real<br>shoots','Ads and brand shoots with IFM models.',[('LYH5Cop8gf4','Abhushan Jewellery ad shoot'),('hYVRbXWFT2Q','PC Chandra Jewellers shoot'),('V6AOeQpTGLM','Rishi, cast for a commercial'),('R1NsMyaiFow','Saree shoot'),('KAmPCkFxdQg','Street walk shoot'),('9NrB9IIfVDk','Male street fashion'),('tHJoSE4sfIw','GRT Jewellery shoot'),('FUblj4KhmSc','Popular Finance ad shoot')])}
 <section class="sec" id="join"><div class="wrap"><div class="sec-head"><h2 class="h2">New to<br>modeling?</h2><p>The best modeling agencies in Bangalore help freshers prepare. Here is how you start with us.</p></div><ol class="journey">{journey}</ol><div class="flex mt-l"><a class="btn btn--cta" href="#enquire">Register with IFM</a><a class="btn btn--ghost" href="runway-shows.html">See our runway shows</a></div></div></section>
 <section class="sec sec--ink"><div class="wrap split split--top"><h2 class="h2">Modeling agency<br>FAQs</h2>{faq(fq)}</div></section>
 {spotlight('agency')}

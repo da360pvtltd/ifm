@@ -4,8 +4,9 @@ PAGES = {}
 
 # ---------------------------------------------------------------- HOME (Figma-exact)
 def fcard(img, alt, play='e552b', vid='TODO', pos='50% 16%'):
-    src = img if img.startswith('assets/') else f'assets/fig/{img}.webp'
-    return f'<figure class="fcard"><img class="ph" src="{src}" alt="{alt}" loading="lazy" draggable="false" style="object-position:{pos}"><button type="button" class="fplay" data-video="{vid}" aria-label="Play video: {alt}"><img src="assets/fig/{play}.svg" alt=""></button></figure>'
+    src = videos.thumb(vid) if img is None else img if img.startswith('assets/') else f'assets/fig/{img}.webp'
+    lb = ' fcard--16x9' if img is None and not videos.BY_ID[vid]['portrait'] else ''
+    return f'<figure class="fcard{lb}"><img class="ph" src="{src}" alt="{alt}" loading="lazy" draggable="false" style="object-position:{pos}"><button type="button" class="fplay" data-video="{vid}"{short_attr(vid)} aria-label="Play video: {alt}"><img src="assets/fig/{play}.svg" alt=""></button></figure>'
 
 def fcar_nav(label):
     return f'<div class="fcar__nav"><button type="button" class="fcar__btn" data-fprev aria-label="Previous {label}">{I["left"]}</button><div class="fbar" aria-hidden="true"><i></i></div><button type="button" class="fcar__btn" data-fnext aria-label="Next {label}">{I["right"]}</button></div>'
@@ -28,23 +29,16 @@ def home():
     seq = [mq[-1]] + mq*3
     mq_html = ''.join(f'<img src="{src}" alt="{alt if 1 <= k <= len(mq) else ""}"{"" if 1 <= k <= len(mq) else " aria-hidden=\"true\""} loading="lazy">' for k,(src,alt) in enumerate(seq))
     cls_items = [
-        ('cr-1','On set: clapboard','50% 25%'),
-        ('cr-2','Camera handling','50% 20%'),
-        ('cr-3','Runway walk','50% 14%'),
-        ('assets/img/class-7.webp','Ramp rehearsal','50% 14%'),
-        ('tile-acting','Scene rehearsal','50% 20%'),
-        ('tile-modeling','Stage presence','50% 16%'),
+        ('cr-1','On set: clapboard','50% 25%','0EsGZ_JVpUU'),
+        ('cr-2','Camera handling','50% 20%','Ys48-O2Wo1I'),
+        ('cr-3','Runway walk','50% 14%','uSpE0Gh2gJA'),
+        ('assets/img/class-7.webp','Ramp rehearsal','50% 14%','qQYFiL_L2KM'),
+        ('tile-acting','Scene rehearsal','50% 20%','7VYEHO-ifow'),
+        ('tile-modeling','Stage presence','50% 16%','fRho9fcXyOA'),
     ]
-    classroom = ''.join(fcard(im, cap, pos=pos) for im, cap, pos in cls_items)
-    prod = ''.join(fcard(f'pr-{n}', c, vid=v, pos='50% 25%') for n,c,v in [(1,'IFM student film production','4sEHGAPXHzI'),(0,'Panache Summer Runway 2022','tweUdn1CY34'),(2,'Panache Fashion Week runway','3UYTVfc6vTk')])
-    testi_items = [
-        ('assets/img/testi-1.webp','Student story — Acting & Modelling','50% 14%'),
-        ('assets/img/testi-2.webp','Student story — Pravallika','50% 14%'),
-        ('assets/img/testi-3.webp','Student story — Modelling','50% 12%'),
-        ('assets/img/testi-4.webp','Student story — Pageant Winner','50% 12%'),
-        ('assets/img/testi-5.webp','Student story — Film Acting','50% 14%'),
-    ]
-    testi = ''.join(fcard(im, cap, play='3634c', pos=pos) for im, cap, pos in testi_items)
+    classroom = ''.join(fcard(im, cap, vid=v, pos=pos) for im, cap, pos, v in cls_items)
+    prod = ''.join(fcard(f'pr-{n}', c, vid=v, pos='50% 25%') for n,c,v in [(1,'Kedi Nan Maklu, IFM student short film','hVFxa3XZjjk'),(0,'Panache Summer Runway 2022','tweUdn1CY34'),(2,'Panache Fashion Week runway','3UYTVfc6vTk')])
+    testi = ''.join(fcard(im and f'assets/img/{im}', f'Student story: {cap}', play='3634c', vid=v, pos='50% 14%') for im, cap, v in STORIES)
     feats = [('users','Learn From<br>Industry Professionals','Gain practical skills and industry insights from experienced mentors who bring real-world expertise to every session.'),
              ('clap','Real Production<br>Experience','Get hands-on experience working on short films, in-house productions, and creative filmmaking projects.'),
              ('star','Auditions &amp; Industry<br>Exposure','Explore opportunities in films, television, advertisements, and fashion while building valuable industry connections.'),
@@ -260,9 +254,10 @@ def acting():
 </section>
 <section class="sec sec--ink"><div class="wrap"><div class="sec-head"><h2 class="h2">Your acting<br>journey</h2><p>From the first call to your first audition.</p></div><ol class="journey">{journey}</ol></div></section>
 <section class="sec">
- <div class="wrap sec-head"><h2 class="h2">On set with<br>IFM students</h2><p>A short film made by IFM students — watch the kind of work you'll make.</p></div>
- <div class="wrap"><div class="yt" data-id="4sEHGAPXHzI" data-title="IFM student short film"><button aria-label="Play video">{I['play']}</button></div></div>
+ <div class="wrap sec-head"><h2 class="h2">On set with<br>IFM students</h2><p>Short films made by IFM students — watch the kind of work you'll make.</p></div>
+ <div class="wrap grid g2">{yt('hVFxa3XZjjk','Kedi Nan Maklu, IFM student short film')}{yt('RG0Ofwk9qgY','Manu, IFM student short film')}</div>
 </section>
+{vidrow('Inside our<br>acting classes','Clips from real sessions at IFM.',[('QPGF6gRd66w','Navarasa practice'),('NdfZAhUWm7E','Expression and movement'),('hbwKVTZIOlU','Camera acting'),('MQMai2xoT-Y','Acting guru Sadashiva Rai'),('0EsGZ_JVpUU','On set with a clapboard'),('7VYEHO-ifow','Hindi skits'),('-YWgyDY6RdQ','Green screen acting'),('r0Bg8MpSIsY','Acting workshop'),('ebd2HQcflf4','Acting for kids')],'sec--ink')}
 <section class="sec sec--gold"><div class="wrap"><div class="sec-head"><h2 class="h2">Learn from<br>your mentors</h2><p>Industry professionals who teach from the set, not the textbook.</p></div>{mentors_grid()}</div></section>
 <section class="sec"><div class="wrap split split--top"><h2 class="h2">Acting<br>FAQs</h2>{faq(fq)}</div></section>
 {spotlight('acting-b')}
@@ -305,6 +300,7 @@ def modelling():
  </div>
 </section>
 <section class="sec"><div class="wrap"><div class="sec-head"><h2 class="h2">From our<br>runways</h2><p>Panache Summer Runway — IFM's own fashion week for students.</p></div><div class="grid g2"><div class="yt" data-id="tweUdn1CY34" data-title="IFM runway show"><button aria-label="Play video">{I['play']}</button></div><div class="yt" data-id="3UYTVfc6vTk" data-title="IFM runway show"><button aria-label="Play video">{I['play']}</button></div></div><p class="mt-m"><a class="link-arrow" href="runway-shows.html">All runway shows →</a></p></div></section>
+{vidrow('Inside our<br>modeling classes','Ramp walk, posing and grooming sessions at IFM.',[('2i-IQnqiJzs','Ramp walk for freshers'),('uSpE0Gh2gJA','Head ramp twists and turns'),('LGJnRTUstMg','Catwalk training'),('qIjZbe-cfx4','Grooming session'),('42brOeg4eA4','Choreography with Keerthana'),('fRho9fcXyOA','Personality development'),('ohuKIsg0BcE','Posing for the camera'),('1plPyv985hk','Male model training'),('K0IQe3isC9s','Male modeling course'),('sNQJRNasTFU','Jewellery show rehearsal')])}
 <section class="sec sec--ink"><div class="wrap split split--top"><h2 class="h2">Modeling<br>FAQs</h2>{faq(fq)}</div></section>
 {spotlight('model')}
 </main>'''
@@ -346,7 +342,7 @@ def filmmaking():
  <div class="pipe"><div><span class="stage">01 · Pre-production</span><h3 class="h3">Write &amp; plan</h3><p class="muted">Story, screenplay, shot lists, casting and scheduling.</p></div><div><span class="stage">02 · Production</span><h3 class="h3">Shoot</h3><p class="muted">Direction, cinematography, lighting and sound on set.</p></div><div><span class="stage">03 · Post-production</span><h3 class="h3">Cut &amp; finish</h3><p class="muted">Editing, sound design and the final release.</p></div></div>
 </div></section>
 <section class="sec"><div class="wrap"><h2 class="h2">Beyond<br>the classroom</h2><div class="grid g4 mt-l">{by}</div></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="grid g2"><div class="yt" data-id="LLrY2bJmq_c" data-title="IFM production"><button aria-label="Play video">{I['play']}</button></div><div><h2 class="h2">Made at IFM</h2><p class="lead mt-s">Student films and in-house productions — released on the IFM Indian Film Makers YouTube channel.</p><a class="btn btn--ghost mt-m" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a></div></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="grid g2">{yt('RG0Ofwk9qgY','Manu, IFM student short film')}<div><h2 class="h2">Made at IFM</h2><p class="lead mt-s">Student films and in-house productions — released on the IFM Indian Film Makers YouTube channel.</p><a class="btn btn--ghost mt-m" href="{YT}" target="_blank" rel="noopener">Watch on YouTube</a></div></div></div></section>
 <section class="sec sec--gold"><div class="wrap"><div class="sec-head"><h2 class="h2">Your<br>mentors</h2><p>Directors and educators who work in the industry.</p></div>{mentors_grid()}</div></section>
 <section class="sec"><div class="wrap split split--top"><h2 class="h2">Film making<br>FAQs</h2>{faq(fq)}</div></section>
 {spotlight('film-b')}

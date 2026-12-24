@@ -43,10 +43,20 @@ PAGES['acting-academy-bangalore.html'] = about
 
 # ---------------------------------------------------------------- LIFE @ IFM
 def life():
-    acts = [(1,'Camera handling','film','50% 24%'),(2,'Scene work','acting','50% 22%'),(3,'Clapboard to cut','film','50% 34%'),(4,'Runway rehearsal','modelling','50% 22%'),(5,'Catwalk practice','modelling','50% 42%'),(6,'Expression session','acting','50% 14%'),(7,'Group grooming','modelling','50% 14%')]
-    grid = ''.join(f'<div data-cat="{c}">{vcard(f"class-{n}.webp", t, pos=p)}</div>' for n,t,c,p in acts)
+    acts = [(1,'Camera handling','film','50% 24%','Ys48-O2Wo1I'),(2,'Scene work','acting','50% 22%','7VYEHO-ifow'),(3,'Clapboard to cut','film','50% 34%','0EsGZ_JVpUU'),(4,'Runway rehearsal','modelling','50% 22%','2i-IQnqiJzs'),(5,'Catwalk practice','modelling','50% 42%','uY93_-jjFm0'),(6,'Expression session','acting','50% 14%','QPGF6gRd66w'),(7,'Group grooming','modelling','50% 14%','qIjZbe-cfx4')]
+    grid = ''.join(f'<div data-cat="{c}">{vcard(f"class-{n}.webp", t, vid=v, pos=p)}</div>' for n,t,c,p,v in acts)
     grid = grid.replace('class="vcard"','class="vcard" style="width:100%;margin:0"')
-    prods = ''.join(f'<div class="yt" data-id="{i}" data-title="IFM production"><button type="button" aria-label="Play video">{I["play"]}</button></div>' for i in ['4sEHGAPXHzI','LLrY2bJmq_c','tweUdn1CY34','3UYTVfc6vTk'])
+    prods = ''.join(yt(i,t) for i,t in [('hVFxa3XZjjk','Kedi Nan Maklu'),('RG0Ofwk9qgY','Manu'),('fTuM0YxwBpY','Ayyo Paapa Karate Uncle'),('p5MYvHdy2gA','Blood'),('1PcKF-ib4D0','Antibiotic'),('fuVJVAeRaB8','You and Me, trailer')])
+    chips = ''.join(f'<button type="button" class="chip" data-vcat="{c}" aria-pressed="{"true" if c == "all" else "false"}">{t}</button>' for c,t in [('all','All'),('films','Short films'),('acting','Acting &amp; film classes'),('modelling','Modeling classes'),('shows','Shows &amp; pageants'),('stories','Student stories'),('news','In the news')])
+    library = f'''<section class="sec" id="videos"><div class="wrap">
+ <div class="sec-head"><h2 class="h2">All our<br>videos</h2><p>Browse the IFM YouTube channel by topic.</p></div>
+ <div class="chips" role="group" aria-label="Filter videos">{chips}</div>
+ <p class="muted vlib__count" aria-live="polite"></p>
+ <div class="vlib" id="vlib"></div>
+ <noscript><p>Turn on JavaScript to browse the videos here, or <a class="gold" href="{YT}">watch them on YouTube</a>.</p></noscript>
+ <p class="center mt-l"><button type="button" class="btn btn--ghost" id="vlib-more" hidden>Show more videos</button></p>
+</div></section>
+<script src="assets/js/videos.js?v=1" defer></script>'''
     body = f'''<main id="main">
 {phero('Life<br>@IFM','From classrooms to camera rolls — a look inside the studio, the sets and the stages where IFM students learn.',['Life @IFM'],'course-direction.webp','Classroom activities',pos='50% 36%')}
 <section class="sec"><div class="wrap">
@@ -55,10 +65,11 @@ def life():
  <div class="grid g4" id="act-grid">{grid}</div>
 </div></section>
 <section class="sec sec--ink" id="productions"><div class="wrap">
- <div class="sec-head"><h2 class="h2">Stories created.<br>Talent discovered.</h2><p>Short films, web series and runway shows produced with IFM students.</p></div>
+ <div class="sec-head"><h2 class="h2">Stories created.<br>Talent discovered.</h2><p>Short films made with IFM students.</p></div>
  <div class="grid g2">{prods}</div>
- <p class="center mt-m"><a class="btn btn--ghost" href="{YT}" target="_blank" rel="noopener">More on YouTube</a></p>
+ <p class="center mt-m"><a class="btn btn--ghost" href="#videos">See all our videos</a></p>
 </div></section>
+{library}
 <section class="sec"><div class="wrap grid g3">
  <a class="card" href="runway-shows.html"><span class="icon">{I['hanger']}</span><h3 class="h3">Runway shows</h3><p>Panache Fashion Week and the grand finale.</p></a>
  <a class="card" href="gallery.html"><span class="icon">{I['camera']}</span><h3 class="h3">Gallery</h3><p>Shoots, shows and award nights.</p></a>
@@ -71,7 +82,7 @@ PAGES['life-at-ifm.html'] = life
 
 # ---------------------------------------------------------------- RUNWAY
 def runway():
-    vids = ''.join(f'<div class="yt rv" data-id="{i}" data-title="IFM runway show"><button type="button" aria-label="Play video">{I["play"]}</button></div>' for i in ['4sEHGAPXHzI','tweUdn1CY34','3UYTVfc6vTk','LLrY2bJmq_c'])
+    vids = ''.join(yt(i,t) for i,t in [('4sEHGAPXHzI','Panache Summer Runway'),('tweUdn1CY34','Akshara Haasan at Panache'),('3UYTVfc6vTk','Panache fashion week'),('LLrY2bJmq_c','Panache runway show'),('8abvSsd03Ok','Panache Summer Runway highlights'),('yI84Y_O7PUQ','Course completion award show'),('y7ZSTCn3dbg','IFM Mister India Supermodel 2026'),('WabncZXjwhQ','IFM Mister Teen Supermodel 2026')])
     imgs = [('assets/fig/g-runway.webp','Panache grand finale'),('assets/img/gal-panache-gown.webp','Panache runway'),('assets/img/gal-white-gown.webp','Runway couture'),('assets/img/class-7.webp','Runway lineup'),('assets/img/gal-rehearsal.webp','Runway rehearsal'),('assets/img/gal-crown.webp','Crowning ceremony')]
     g = ''.join(f'<a href="{src}" data-lightbox="runway"><img src="{src}" alt="{cap}" loading="lazy"><figcaption>{cap}</figcaption></a>' for src,cap in imgs)
     body = f'''<main id="main">
@@ -92,7 +103,7 @@ PAGES['runway-shows.html'] = runway
 
 # ---------------------------------------------------------------- STARS
 def stars():
-    testi = ''.join(vcard(f'testi-{n}.webp', 'Student story', pos='50% 14%') for n in range(1,6))
+    testi = ''.join(vcard(im, cap, vid=v, pos='50% 14%') for im,cap,v in STORIES)
     stars_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'stars')
     media = sorted(name for name in os.listdir(stars_dir)
                    if os.path.isfile(os.path.join(stars_dir, name))

@@ -86,3 +86,7 @@ See section 8 of `site-audit.html`. In short:
 - font licences
 - legal review of the policies
 - original image files to replace the Figma screenshots
+
+## YouTube videos
+
+`build/videos.json` lists the channel videos shown in the Life @IFM library. Add or remove an entry there, then run the build to regenerate `assets/js/videos.js`. `STORIES` in `build/partials.py` pairs each student story with its video.
