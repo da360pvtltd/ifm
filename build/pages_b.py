@@ -198,7 +198,7 @@ def casting_form(fid):
   <div class="form-success" role="status"><h3 class="h3">Brief received.</h3><p>Our casting team will reply with profiles shortly.</p><p data-wa-note hidden class="form-note">WhatsApp has opened with your brief filled in.</p></div>'''
 
 def clients():
-    allogos = LOGOS + [('l-tnit','TNIT Awards'),('l-acfa','ACFA Awards'),('l-toi','The Times of India')]
+    allogos = LOGOS + [('l-tnit','TNIT Awards'),('l-toi','The Times of India')]
     wall = ''.join(f'<div><img src="assets/logos/{f}.webp" alt="{a}" loading="lazy"></div>' for f,a in allogos)
     body = f'''<main id="main">
 {phero('Brands<br>&amp; Media','The platforms, brands and productions IFM talent has worked with — and how to cast from us.',[('acting-academy-bangalore.html','About'),'Brands &amp; Media'],'assets/fig/g-ipl.webp','Our clients',f'<a class="btn btn--gold" href="#cast">Cast IFM talent</a>',pos='50% 16%')}

@@ -44,16 +44,16 @@ def home():
              ('star','Auditions &amp; Industry<br>Exposure','Explore opportunities in films, television, advertisements, and fashion while building valuable industry connections.'),
              ('camera','Build Your Professional Portfolio','Create an impressive portfolio through practical assignments, photoshoots, and projects that showcase your talent.')]
     feat_html = ''.join(f'<div class="h-feat f{i}"><span class="h-feat__icon" aria-hidden="true">{I[ic]}</span><h3>{t}</h3><p>{d}</p></div>' for i,(ic,t,d) in enumerate(feats,1))
-    stars = [('s1','star-chinmayee','Chinmayee','IFM alumna · Model &amp; actor','50% 14%'),
-             ('s2','star-ajay','Ajay','IFM alumnus · Model &amp; actor','50% 12%'),
-             ('s3','star-divya','Divya Suresh','IFM alumna · Actor','58% 12%'),
-             ('s4','star-ramiz','Ramiz','IFM alumnus · Model','50% 14%')]
-    star_html = ''.join(f'<article class="h-star {k}"><div class="h-star__img"><img src="assets/fig/{im}.webp" alt="{n}" loading="lazy" style="object-position:{p}"></div><h3>{n}</h3><p>{d}</p><a class="h-ig" href="{IG_MAIN}" target="_blank" rel="noopener" aria-label="{n} on Instagram"><img src="assets/fig/ig.png" alt=""></a></article>' for k,im,n,d,p in stars)
-    mentors = [('m1','mentor-jn-ravi','JN Ravi','Founder','50% 15%'),('m2','mentor-madhusudhan','Madhusudhan KJ','Film student\u2019s specialist and film education expert','50% 15%'),('m3','mentor-ananth-raju','R Ananth Raju','Film Direction','50% 10%'),('m4','mentor-siri-ramesh','Siri Ramesh','Modelling','50% 15%')]
-    mentor_html = ''.join(f'<article class="h-mentor {k}"><div class="h-mentor__img"><img src="assets/fig/{im}.webp" alt="{n}" loading="lazy" style="object-position:{p}"></div><h3>{n}</h3><p>{r}</p></article>' for k,im,n,r,p in mentors)
+    stars = [('s1','assets/fig/star-chinmayee.webp','Chinmayee','IFM alumna · Model &amp; actor','50% 14%'),
+             ('s2','assets/alumina/dr.ananya.19.png','Dr. Ananya','IFM alumna','50% 50%'),
+             ('s3','assets/fig/star-divya.webp','Divya Suresh','IFM alumna · Actor','58% 12%'),
+             ('s4','assets/alumina/lakshit.png','Lakshit','IFM alumnus','50% 50%')]
+    star_html = ''.join(f'<article class="h-star {k}"><div class="h-star__img"><img src="{im}" alt="{n}" loading="lazy" style="object-position:{p}"></div><h3>{n}</h3><p>{d}</p><a class="h-ig" href="{IG_MAIN}" target="_blank" rel="noopener" aria-label="{n} on Instagram"><img src="assets/fig/ig.png" alt=""></a></article>' for k,im,n,d,p in stars)
+    mentors = [('m1','assets/fig/mentor-jn-ravi.webp','JN Ravi','Founder','50% 15%'),('m2','assets/fig/mentor-madhusudhan.webp','Madhusudhan KJ','Film student\u2019s specialist and film education expert','50% 15%'),('m3','assets/fig/mentor-ananth-raju.webp','R Ananth Raju','Film Direction','50% 10%'),('m4','assets/alumina/Bengaluru-Srinidhi.jpg','Srinidhi Bengaluru','Mentor','50% 15%')]
+    mentor_html = ''.join(f'<article class="h-mentor {k}"><div class="h-mentor__img"><img src="{im}" alt="{n}" loading="lazy" style="object-position:{p}"></div><h3>{n}</h3><p>{r}</p></article>' for k,im,n,r,p in mentors)
     gal = [('ga wide','g-award','IFM award night','50% 18%'),('gb tall','g-lineup','Modelling batch line-up','50% 14%'),('gc','g-redgown','Portfolio shoot','50% 14%'),('gd','g-ipl','IFM models at a brand event','50% 14%'),('ge','g-panache','Panache runway','50% 16%'),('gf','g-black','Portfolio shoot','50% 8%'),('gg wide','g-runway','Panache grand finale','50% 22%')]
     gal_html = ''.join(f'<a class="{c}" href="assets/fig/{i}.webp" data-lightbox="home"><img src="assets/fig/{i}.webp" alt="{a}" loading="lazy" style="object-position:{p}"></a>' for c,i,a,p in gal)
-    media = ''.join(f'<img class="{c}" src="assets/fig/{i}.png" alt="{a}" loading="lazy">' for c,i,a in [('mt','m-tnit','TNIT Awards'),('ma','m-acfa','ACFA Awards'),('mb','m-blr','BLR Model Hunt 2026'),('mo','m-toi','The Times of India')])
+    media = ''.join(f'<img class="{c}" src="assets/fig/{i}.png" alt="{a}" loading="lazy">' for c,i,a in [('mt','m-tnit','TNIT Awards'),('mb','m-blr','BLR Model Hunt 2026'),('mo','m-toi','The Times of India')])
     opts = ''.join(f'<option value="{v}">{l}</option>' for v,l in COURSES)
     fq = seo_faqs('index.html')
     body = f'''<main id="main" class="fx">

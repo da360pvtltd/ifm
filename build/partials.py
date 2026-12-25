@@ -335,22 +335,22 @@ def _old_spotlight(fid='spot'):
 </section>'''
 
 MENTORS = [
- ('mentor-jn-ravi','JN Ravi','Founder','50% 15%'),
- ('mentor-madhusudhan','Madhusudhan KJ','Film education specialist','50% 15%'),
- ('mentor-ananth-raju','R Ananth Raju','Film Direction','50% 10%'),
- ('mentor-siri-ramesh','Siri Ramesh','Modelling','50% 15%'),
+ ('assets/fig/mentor-jn-ravi.webp','JN Ravi','Founder','50% 15%'),
+ ('assets/fig/mentor-madhusudhan.webp','Madhusudhan KJ','Film education specialist','50% 15%'),
+ ('assets/fig/mentor-ananth-raju.webp','R Ananth Raju','Film Direction','50% 10%'),
+ ('assets/alumina/Bengaluru-Srinidhi.jpg','Srinidhi Bengaluru','Mentor','50% 15%'),
 ]
 def mentors_grid():
-    return '<div class="grid g4">' + ''.join(f'<article class="mentor rv"><div class="mentor__img"><img src="assets/fig/{img}.webp" alt="{n}, {r}" loading="lazy" style="object-position:{pos}"></div><h3>{n}</h3><p>{r}</p></article>' for img,n,r,pos in MENTORS) + '</div>'
+    return '<div class="grid g4">' + ''.join(f'<article class="mentor rv"><div class="mentor__img"><img src="{img}" alt="{n}, {r}" loading="lazy" style="object-position:{pos}"></div><h3>{n}</h3><p>{r}</p></article>' for img,n,r,pos in MENTORS) + '</div>'
 
 STARS = [
- ('star-chinmayee','Chinmayee','IFM alumna · Model & actor','50% 14%'),
- ('star-ajay','Ajay','IFM alumnus · Model & actor','50% 12%'),
- ('star-divya','Divya Suresh','IFM alumna · Actor','58% 12%'),
- ('star-ramiz','Ramiz','IFM alumnus · Model','50% 14%'),
+ ('assets/fig/star-chinmayee.webp','Chinmayee','IFM alumna · Model & actor','50% 14%'),
+ ('assets/alumina/dr.ananya.19.png','Dr. Ananya','IFM alumna','50% 50%'),
+ ('assets/fig/star-divya.webp','Divya Suresh','IFM alumna · Actor','58% 12%'),
+ ('assets/alumina/lakshit.png','Lakshit','IFM alumnus','50% 50%'),
 ]
 def stars_block(gold=True):
-    return '<div class="stars">' + ''.join(f'<article class="star rv"><div class="star__img"><img src="assets/fig/{img}.webp" alt="{n}" loading="lazy" style="object-position:{pos}"></div><div class="star__row"><h3>{n}</h3>{ig_badge(IG_MAIN)}</div><p>{d}</p></article>' for img,n,d,pos in STARS) + '</div>'
+    return '<div class="stars">' + ''.join(f'<article class="star rv"><div class="star__img"><img src="{img}" alt="{n}" loading="lazy" style="object-position:{pos}"></div><div class="star__row"><h3>{n}</h3>{ig_badge(IG_MAIN)}</div><p>{d}</p></article>' for img,n,d,pos in STARS) + '</div>'
 
 def fspot(fid='spot'):
     return f'''<section class="h-spot" id="enquire" aria-labelledby="spot-{fid}">
