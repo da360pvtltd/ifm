@@ -83,7 +83,7 @@ NAV = [
    ('runway-shows.html','Runway Shows','Panache Fashion Week'),
    ('gallery.html','Gallery','Moments that tell our story'),
  ]),
- ('our-stars.html','Our Stars',None),
+ ('our-stars.html','Our Alumni &amp; Stars',None),
  ('acting-academy-bangalore.html','About',[
    ('acting-academy-bangalore.html','About IFM','30+ years · Since 1995'),
    ('clients.html','Brands & Media','Who we work with'),
@@ -112,8 +112,8 @@ def head(page, title=None, desc=None, faqs=None):
 <link rel="icon" href="assets/fig/logo-header.png">
 <script>document.documentElement.style.setProperty("--vw",document.documentElement.clientWidth+"px")</script>
 <link rel="preload" href="assets/fonts/brigends.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=9">
-<link rel="stylesheet" href="assets/css/fx.css?v=15">
+<link rel="stylesheet" href="assets/css/site.css?v=10">
+<link rel="stylesheet" href="assets/css/fx.css?v=17">
 {json_ld(page, ORG, title, desc, faqs)}
 <script>window.IFM_CONFIG={{whatsapp:"{WA}",formEndpoint:"{FORM_URL}"}};</script>
 </head>
@@ -138,7 +138,7 @@ FNAV = [
    ('gallery.html','Gallery','Moments that tell our story'),
  ],''),
  ('our-stars.html','Student Work',[
-   ('our-stars.html','Our Stars','Alumni in films & campaigns'),
+   ('our-stars.html','Our Alumni &amp; Stars','Alumni in films &amp; campaigns'),
    ('life-at-ifm.html#productions','Productions','Short films & web series'),
  ],''),
  ('index.html#testimonials','Testimonial',None,''),
@@ -159,7 +159,7 @@ def header(page, solid=False):
         else:
             items.append(f'<li><a href="{href}"{c}{ac}>{label}</a></li>')
     groups = [('Courses',[(h,l) for h,l,d in FNAV[1][2]]),
-              ('Life @IFM',[('life-at-ifm.html','Classroom & Productions'),('runway-shows.html','Runway Shows'),('gallery.html','Gallery'),('our-stars.html','Our Stars')]),
+              ('Life @IFM',[('life-at-ifm.html','Classroom & Productions'),('runway-shows.html','Runway Shows'),('gallery.html','Gallery'),('our-stars.html','Our Alumni &amp; Stars')]),
               ('About IFM',[('acting-academy-bangalore.html','About'),('clients.html','Brands & Media'),('blog.html','Blog'),('contact.html','Contact')])]
     home_cur = ' aria-current="page"' if page=='index.html' else ''
     drawer = f'<a href="index.html"{home_cur}>Home</a>' + ''.join(f'<p class="group">{g}</p><div class="sub">' + ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==page else ""}>{l}</a>' for h,l in links) + '</div>' for g,links in groups)
@@ -345,8 +345,8 @@ def mentors_grid():
 
 STARS = [
  ('assets/fig/star-chinmayee.webp','Chinmayee','IFM alumna · Model & actor','50% 14%'),
- ('assets/alumina/dr.ananya.19.png','Dr. Ananya','IFM alumna','50% 50%'),
- ('assets/fig/star-divya.webp','Divya Suresh','IFM alumna · Actor','58% 12%'),
+ ('assets/alumina/ashika_.s._shetty.png','Ashika Shetty','IFM alumna · Actor','50% 50%'),
+ ('assets/alumina/divyasuresh.official.png','Divya Suresh Rao','IFM alumna · Actor','58% 12%'),
  ('assets/alumina/lakshit.png','Lakshit','IFM alumnus','50% 50%'),
 ]
 def stars_block(gold=True):

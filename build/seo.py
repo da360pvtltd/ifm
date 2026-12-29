@@ -22,7 +22,7 @@ PAGE_INFO = {
  'life-at-ifm.html': ('Life @IFM', None, 'WebPage', 'assets/fig/hero.webp'),
  'runway-shows.html': ('Runway Shows', 'life-at-ifm.html', 'WebPage', 'assets/fig/g-runway.webp'),
  'gallery.html': ('Gallery', None, 'CollectionPage', 'assets/fig/g-award.webp'),
- 'our-stars.html': ('Our Stars', None, 'CollectionPage', 'assets/fig/hero.webp'),
+ 'our-stars.html': ('Our Alumni & Stars', None, 'CollectionPage', 'assets/fig/hero.webp'),
  'clients.html': ('Brands & Media', 'acting-academy-bangalore.html', 'WebPage', 'assets/fig/g-runway.webp'),
  'blog.html': ('Blog', 'acting-academy-bangalore.html', 'CollectionPage', 'assets/fig/hero.webp'),
  'contact.html': ('Contact', None, 'ContactPage', 'assets/img/course-acting.webp'),

@@ -1,5 +1,6 @@
 import os
 from urllib.parse import quote
+from html import escape as html_escape
 
 from partials import *
 from pages_a import PAGES
@@ -73,7 +74,7 @@ def life():
 <section class="sec"><div class="wrap grid g3">
  <a class="card" href="runway-shows.html"><span class="icon">{I['hanger']}</span><h3 class="h3">Runway shows</h3><p>Panache Fashion Week and the grand finale.</p></a>
  <a class="card" href="gallery.html"><span class="icon">{I['camera']}</span><h3 class="h3">Gallery</h3><p>Shoots, shows and award nights.</p></a>
- <a class="card" href="our-stars.html"><span class="icon">{I['star']}</span><h3 class="h3">Our stars</h3><p>Alumni in lead roles and campaigns.</p></a>
+ <a class="card" href="our-stars.html"><span class="icon">{I['star']}</span><h3 class="h3">Our Alumni &amp; Stars</h3><p>Alumni in lead roles and campaigns.</p></a>
 </div></section>
 {spotlight('life')}
 </main>'''
@@ -104,41 +105,52 @@ PAGES['runway-shows.html'] = runway
 # ---------------------------------------------------------------- STARS
 def stars():
     testi = ''.join(vcard(im, cap, vid=v, pos='50% 14%') for im,cap,v in STORIES)
-    stars_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'stars')
-    media = sorted(name for name in os.listdir(stars_dir)
-                   if os.path.isfile(os.path.join(stars_dir, name))
-                   and os.path.splitext(name)[1].lower() in ('.png', '.jpg', '.jpeg', '.webp', '.gif'))
-    numbered_media = list(enumerate(media, 1))
-
-    def marquee_row(items, reverse=False, row_number=1):
-        originals = ''.join(
-            f'<a class="star-marquee__item" href="stars/{quote(name)}" data-lightbox="stars-archive"><img src="stars/{quote(name)}" alt="IFM star portrait {n:02d}" loading="lazy" decoding="async"><span class="star-marquee__index" aria-hidden="true">{n:02d}</span></a>'
-            for n, name in items
-        )
-        duplicates = ''.join(
-            f'<div class="star-marquee__item" aria-hidden="true"><img src="stars/{quote(name)}" alt="" loading="lazy" decoding="async"></div>'
-            for _, name in items
-        )
-        direction = ' star-marquee__row--reverse' if reverse else ''
-        return f'''<div class="star-marquee__row{direction}" role="group" aria-label="IFM alumni photos, row {row_number}">
-  <div class="star-marquee__viewport">
-   <div class="star-marquee__track">
-    <div class="star-marquee__group">{originals}</div>
-    <div class="star-marquee__group star-marquee__group--duplicate" aria-hidden="true">{duplicates}</div>
-   </div>
-  </div>
- </div>'''
-
-    marquee = marquee_row(numbered_media[::2], row_number=1) + marquee_row(numbered_media[1::2], reverse=True, row_number=2)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    alumni_dir = os.path.join(root, 'assets', 'alumina')
+    excluded_media = {
+        'Bengaluru-Srinidhi.jpg',
+        'divya-suresh-rao.png',
+        'divyasuresh.official.png',
+        'chinmayee_ee_mentor_alumina.png',
+        'ninasam_sada_rai.png',
+        'dr.ananya.19.png',
+        'aditi.gorle.png',
+    }
+    media = sorted(name for name in os.listdir(alumni_dir)
+                   if os.path.isfile(os.path.join(alumni_dir, name))
+                   and os.path.splitext(name)[1].lower() in ('.png', '.jpg', '.jpeg', '.webp')
+                   and name not in excluded_media)
+    featured = [
+        'virat-2.png',
+        'ranjani-raghavan.png',
+        'ranga.png',
+        'dk-1.png',
+        'mangaru-male2-1.png',
+        'manster-mind-1.png',
+    ]
+    ordered_media = [name for name in featured if name in media]
+    ordered_media.extend(name for name in media if name not in ordered_media)
+    labels = {
+        'virat-2.png': 'Virat',
+        'ranjani-raghavan.png': 'Ranjani Raghavan',
+        'ranga.png': 'Ranga',
+        'dk-1.png': 'DK',
+        'mangaru-male2-1.png': 'Mungaru Male 2',
+        'manster-mind-1.png': 'Master Mind',
+    }
+    wall_items = ''.join(
+        f'<a class="alumni-wall__item" href="assets/alumina/{quote(name)}" data-lightbox="alumni-wall"><img src="assets/alumina/{quote(name)}" alt="{html_escape(labels.get(name, os.path.splitext(name)[0].replace("_", " ").replace("-", " ").title()), quote=True)}" loading="lazy" decoding="async"></a>'
+        for name in ordered_media
+    )
     body = f'''<main id="main">
-{phero('Our<br>Stars','From the halls of IFM to the limelight of South Indian cinema — our students in lead roles, campaigns and on the runway.',['Our Stars'],'assets/fig/star-chinmayee.webp','Alumni',pos='50% 18%')}
+{phero('Our Alumni<br>&amp; Stars','From the halls of IFM to the limelight of South Indian cinema — our students in lead roles, campaigns and on the runway.',['Our Alumni &amp; Stars'],'assets/fig/star-chinmayee.webp','Alumni',pos='50% 18%')}
 <section class="sec sec--gold"><div class="wrap">{stars_block()}</div></section>
 <section class="sec sec--ink" aria-labelledby="star-wall-title"><div class="wrap">
  <div class="sec-head">
   <div><span class="tag stars-wall__tag">THE IFM ALUMNI WALL</span><h2 class="h2 mt-s" id="star-wall-title">Faces of<br>IFM</h2></div>
   <p>Portraits, shoots and moments from the IFM community.</p>
  </div>
- <div class="star-marquee">{marquee}</div>
+ <div class="alumni-wall" aria-label="IFM alumni photos">{wall_items}</div>
 </div></section>
 <section class="sec--tight" style="padding-block:72px"><div class="wrap stats">
  <div class="stat"><b data-count="300" data-suffix="+">300+</b><span>Lead actors from IFM</span></div>
@@ -163,7 +175,7 @@ def stars():
 </div></section>
 {spotlight('stars')}
 </main>'''
-    return head('our-stars.html','Our Stars — IFM Alumni in Films, Shows & Campaigns | IFM','Meet IFM Film Institute alumni: actors and models who trained in Bengaluru and went on to lead roles in South Indian cinema, brand campaigns and runways.') + header('our-stars.html') + body + footer()
+    return head('our-stars.html','Our Alumni & Stars — IFM Alumni in Films, Shows & Campaigns | IFM','Meet IFM Film Institute alumni: actors and models who trained in Bengaluru and went on to lead roles in South Indian cinema, brand campaigns and runways.') + header('our-stars.html') + body + footer()
 PAGES['our-stars.html'] = stars
 
 # ---------------------------------------------------------------- GALLERY

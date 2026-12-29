@@ -45,8 +45,8 @@ def home():
              ('camera','Build Your Professional Portfolio','Create an impressive portfolio through practical assignments, photoshoots, and projects that showcase your talent.')]
     feat_html = ''.join(f'<div class="h-feat f{i}"><span class="h-feat__icon" aria-hidden="true">{I[ic]}</span><h3>{t}</h3><p>{d}</p></div>' for i,(ic,t,d) in enumerate(feats,1))
     stars = [('s1','assets/fig/star-chinmayee.webp','Chinmayee','IFM alumna · Model &amp; actor','50% 14%'),
-             ('s2','assets/alumina/dr.ananya.19.png','Dr. Ananya','IFM alumna','50% 50%'),
-             ('s3','assets/fig/star-divya.webp','Divya Suresh','IFM alumna · Actor','58% 12%'),
+             ('s2','assets/alumina/ashika_.s._shetty.png','Ashika Shetty','IFM alumna · Actor','50% 50%'),
+             ('s3','assets/alumina/divyasuresh.official.png','Divya Suresh Rao','IFM alumna · Actor','58% 12%'),
              ('s4','assets/alumina/lakshit.png','Lakshit','IFM alumnus','50% 50%')]
     star_html = ''.join(f'<article class="h-star {k}"><div class="h-star__img"><img src="{im}" alt="{n}" loading="lazy" style="object-position:{p}"></div><h3>{n}</h3><p>{d}</p><a class="h-ig" href="{IG_MAIN}" target="_blank" rel="noopener" aria-label="{n} on Instagram"><img src="assets/fig/ig.png" alt=""></a></article>' for k,im,n,d,p in stars)
     mentors = [('m1','assets/fig/mentor-jn-ravi.webp','JN Ravi','Founder','50% 15%'),('m2','assets/fig/mentor-madhusudhan.webp','Madhusudhan KJ','Film student\u2019s specialist and film education expert','50% 15%'),('m3','assets/fig/mentor-ananth-raju.webp','R Ananth Raju','Film Direction','50% 10%'),('m4','assets/alumina/Bengaluru-Srinidhi.jpg','Srinidhi Bengaluru','Mentor','50% 15%')]
@@ -100,7 +100,7 @@ def home():
  <div class="h-feats">{feat_html}</div>
  <a class="fbtn fbtn--black h-gold__enq" href="#enquire">Enquire now</a>
  <span class="h-gold__rule" aria-hidden="true"></span>
- <h2 class="fh-display h-stars-h">Our Stars</h2>
+ <h2 class="fh-display h-stars-h">Our Alumni &amp; Stars</h2>
  <p class="h-stars-p">Meet the talented individuals who began their creative journey at IFM and discover where their passion has taken them.</p>
  <div class="h-stars">{star_html}</div>
  <h2 class="fh-big h-mentors-h">Meet your<br>mentors</h2>
